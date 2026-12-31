@@ -119,3 +119,8 @@ Generate a different high-entropy service key for every module. Never expose a s
 5. Roll back by restoring its earlier compatible image and, if required, its own storage snapshot.
 
 This is a local development release. Multi-tenant isolation, licensed data connectors, capacity planning, disaster recovery and a public production rollout remain separate work. Trade execution is excluded.
+
+
+## Integrated dashboard
+
+[🔗 Bloom Terminal](https://github.com/Samapth-003/bloom-terminal) pins the nine services and the thirteen additional research and integration packages. Its builder writes an optional browser bundle to `bloom_infrastructure/static/terminal.js`. The gateway works independently without this file. Only install bundles built from trusted code. The dashboard runs the bundle in the signed-in session. The public demo uses fictional records and requires no account.

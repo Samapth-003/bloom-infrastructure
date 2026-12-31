@@ -20,3 +20,5 @@ dist/
 .idea/
 .vscode/
 .DS_Store
+
+bloom_infrastructure/static/terminal.js

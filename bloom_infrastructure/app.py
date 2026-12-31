@@ -15,7 +15,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -198,6 +198,14 @@ def build(path, services, demo=False, client=None):
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(HERE / "static/index.html")
+
+    @app.get("/terminal.js", include_in_schema=False)
+    def terminal():
+        """Load the optional, locally built Bloom Terminal bundle."""
+        bundle = HERE / "static/terminal.js"
+        if bundle.is_file():
+            return FileResponse(bundle, media_type="text/javascript")
+        return Response("// Core dashboard", media_type="text/javascript")
 
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 

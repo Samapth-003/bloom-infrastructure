@@ -474,6 +474,7 @@ function messages(rows) {
   return `<div class="panel"><div class="head row"><h2># ${esc(current().symbol)}</h2><small>${offline ? "Preview · this tab only" : "Shared team room"}</small></div><div id="reply"></div>${post}${rows.map((r) => `<div class="story"><div class="row"><div class="flex"><b>${esc(r.author)}</b><small>${stamp(r.at)}</small></div>${write ? `<button class="reply" data-reply="${r.uid}">Reply</button>` : ""}</div>${r.reply_to ? `<blockquote>${esc(rows.find((v) => v.uid === r.reply_to)?.text || "Previous message")}</blockquote>` : ""}<p>${esc(r.text)}</p></div>`).join("")}</div>`;
 }
 function render() {
+  if (window.BloomTerminal?.has(mid)) return window.BloomTerminal.render();
   const rows = view.records.filter((r) => r.entity === entity),
     summary = view.summary[entity];
   const scoped = ["01", "03", "10", "16", "19"].includes(mid);
@@ -523,9 +524,9 @@ function render() {
 async function load(quiet = false) {
   const id = ++requestNo;
   try {
-    const result = await api(
-      mid + "/view" + (page ? "?offset=" + page * 2000 : ""),
-    );
+    const result = window.BloomTerminal?.has(mid)
+      ? await window.BloomTerminal.load(mid)
+      : await api(mid + "/view" + (page ? "?offset=" + page * 2000 : ""));
     if (id !== requestNo) return;
     if (
       quiet &&
@@ -533,7 +534,8 @@ async function load(quiet = false) {
       !view.stale &&
       !$("#notice .warning") &&
       !result.stale &&
-      JSON.stringify(view.records) === JSON.stringify(result.records)
+      JSON.stringify(view.inputs ?? view.records) ===
+        JSON.stringify(result.inputs ?? result.records)
     )
       return;
     if (quiet && $("#compose") && ($("#compose textarea").value || reply))
@@ -558,15 +560,21 @@ async function load(quiet = false) {
 async function navigate(i) {
   document.body.classList.remove("drawer");
   mid = i;
+  window.scrollTo(0, 0);
   reply = null;
   view = null;
   page = 0;
   document
     .querySelectorAll("nav button")
     .forEach((b) => b.classList.toggle("active", b.dataset.id === i));
+  $("nav .active")?.scrollIntoView({ block: "nearest" });
   $("#title").textContent = labels[i];
   $("#subtitle").textContent = ws.modules[mid].name;
-  $("#import").hidden = offline || i === "19" || ws.user.role === "reader";
+  $("#import").hidden =
+    window.BloomTerminal?.has(i) ||
+    offline ||
+    i === "19" ||
+    ws.user.role === "reader";
   $("#content").innerHTML = empty("Loading…");
   $("#notice").innerHTML = "";
   await load();
@@ -609,6 +617,7 @@ async function init() {
         : "Connected";
     $("#mode").classList.toggle("connected", !ws.demo);
     const group = { "01": "Markets", "09": "Intelligence", 19: "Workspace" };
+    window.BloomTerminal?.setup(group);
     $("nav").innerHTML = ids
       .map(
         (i) =>
@@ -625,7 +634,12 @@ async function init() {
         location.reload();
       };
     selectCompany(ws.companies[0]?.id);
-    await navigate(ids.find((i) => ws.modules[i].enabled) || "01");
+    const target = new URLSearchParams(location.search).get("module");
+    await navigate(
+      ids.includes(target) && ws.modules[target].enabled
+        ? target
+        : ids.find((i) => ws.modules[i].enabled) || "01",
+    );
   } catch (e) {
     $("#error").textContent = e.message;
     $("#login").hidden = false;
@@ -644,10 +658,11 @@ $("#details").innerHTML = icon("code") + "Module details";
 $("#details").onclick = async () => {
   const spec = ws.modules[mid],
     i = mid;
+  if (window.BloomTerminal?.has(i)) return window.BloomTerminal.details(i);
   const schema = offline ? null : await api(i + "/schema").catch(() => null);
   modal(
     i + " · " + spec.name,
-    `<div class="stack"><p>Repository<br><code>${esc(spec.repository)}</code></p><p>Python import<br><code>from ${esc(spec.package)} import run<br>summary = run(records)</code></p><p>Gateway<br><code>GET /api/v1/${i}/view<br>POST /api/v1/${i === "19" ? "messages" : i + "/ingest"}</code></p><p>${offline ? "This offline preview uses fictional records. Messages reset when you reload." : ws.demo ? "Demo mode uses fictional data." : "Data is supplied through your configured imports."}</p>${schema ? "<details><summary>JSON schema</summary><pre>" + esc(JSON.stringify(schema, null, 2)) + "</pre></details>" : ""}</div>`,
+    `<div class="stack"><p>Repository<br><a href="https://github.com/Samapth-003/${esc(spec.repository)}" target="_blank" rel="noopener noreferrer">${esc(spec.repository)}</a></p><p>Python import<br><code>from ${esc(spec.package)} import run<br>summary = run(records)</code></p><p>Gateway<br><code>GET /api/v1/${i}/view<br>POST /api/v1/${i === "19" ? "messages" : i + "/ingest"}</code></p><p>${offline ? "This offline preview uses fictional records. Messages reset when you reload." : ws.demo ? "Demo mode uses fictional data." : "Data is supplied through your configured imports."}</p>${schema ? "<details><summary>JSON schema</summary><pre>" + esc(JSON.stringify(schema, null, 2)) + "</pre></details>" : ""}</div>`,
   );
 };
 $("#export").onclick = () => {
