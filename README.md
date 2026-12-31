@@ -1,6 +1,6 @@
 # Bloom AI Research
 
-Phase 3 · Function 23 · [Open the fictional demo](https://samapth-003.github.io/bloom-terminal/?module=23)
+Phase 3 · Function 23 · [Open the fictional demo](https://samapth-003.github.io/bloom-infrastructure/?module=23)
 
 Local extractive search ranks source passages with TF-IDF cosine similarity. Each result identifies its source and date. No external model, generated claims or recommendations.
 
@@ -28,4 +28,4 @@ Upstream data comes from [02](https://github.com/Samapth-003/bloom-financial-new
 
 The answer is the top matching passage or null. A match reflects word overlap and should be checked against its source.
 
-[The integrated dashboard](https://github.com/Samapth-003/bloom-terminal) pins this package by commit. Test changes here first, update its pin, then rebuild the dashboard. Examples are fictional and for descriptive research only.
+[The integrated dashboard](https://github.com/Samapth-003/bloom-infrastructure/tree/main/terminal) includes this package. Test changes here, update the copy under `terminal/packages` and rebuild the dashboard. Examples are fictional and for descriptive research only.
