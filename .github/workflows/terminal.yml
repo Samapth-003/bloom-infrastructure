@@ -19,3 +19,7 @@ jobs:
       - run: python terminal/build.py --checkout --install --check --test
       - run: python manage.py test
       - run: python terminal/tests/check_stack.py
+
+      - run: python -m pip install -r terminal/tests/browser-requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python terminal/tests/browser.py

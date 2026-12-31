@@ -130,6 +130,19 @@ window.BloomTerminal = (() => {
     return mods[id].dependencies.filter((key) => Object.hasOwn(keys, key));
   }
   async function collect(id) {
+    try {
+      return await collectInputs(id);
+    } catch (error) {
+      if (id !== "22" || (!offline && !token)) throw error;
+      return {
+        inputs: {},
+        records: [],
+        stale: false,
+        loadError: error.message,
+      };
+    }
+  }
+  async function collectInputs(id) {
     const inputs = {},
       staleSources = [];
     await Promise.all(
@@ -600,6 +613,10 @@ window.BloomTerminal = (() => {
     const toolbar = controls();
     view.records = [];
     try {
+      if (view.loadError)
+        throw Error(
+          view.loadError + " · Select another dataset or refresh the page.",
+        );
       const r = spec.run(params());
       const body = display(r);
       view.records = r.records;

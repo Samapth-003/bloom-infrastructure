@@ -4,6 +4,10 @@
 
 This dashboard integrates 22 functions. The public site contains only fictional data. It runs in the browser and sends no account credentials or form contents to a server. Reload to reset the demonstration. Function 20, trade execution, is outside this project.
 
+[Download the 13 Phase 2 and 3 packages with independent Git histories](https://samapth-003.github.io/bloom-infrastructure/Bloom-Modules.zip)
+
+Extract the archive and run `git clone -b main history/bloom-ai-research.bundle bloom-ai-research` to restore one project. Substitute the desired module name. The ZIP also contains a ready-to-use source folder for each package. The archive is a release snapshot. The links in the table open the current source.
+
 ## Module directory
 
 Each row links to source and a working demo screen. Phase 1 uses independently deployable Python services. Phases 2 and 3 use independent Node and browser libraries. A package can run directly from its directory without the dashboard, a network connection or a database.
@@ -65,6 +69,16 @@ Use `require("./terminal/packages/bloom-technical-analysis").run(data)` from a N
 Run `python terminal/build.py --install --test` to regenerate the demo in `docs/index.html` and install the local bundle. Run with `--check` in CI to reject outdated demo files. GitHub Pages serves the committed `docs` directory from main. The public page works from a local file too. The authenticated APIs and databases run only in the local or self-hosted deployment. Review gateway deployment instructions before hosting data.
 
 The test suite covers each library, the complete dependency graph, reference calculations, partial inputs, source citations, alert deduplication, Excel output, role checks, imports, service outages and recovery. The public snapshot and extra reference series are stored separately in `src`. Keep them fictional. Never generate the public site from a private API session.
+
+## Browser tests
+
+Run these commands from the infrastructure repository to exercise all 22 screens at 1440, 390 and 320 pixels. The test changes a holding and reopens its downloaded workbook to verify the values.
+
+```sh
+python -m pip install -r terminal/tests/browser-requirements.txt
+python -m playwright install chromium
+python terminal/tests/browser.py
+```
 
 ## What to expect
 
