@@ -1,0 +1,65 @@
+{
+  "01": {
+    "name": "Bloom Real-time Market Data",
+    "repository": "bloom-real-time-market-data",
+    "package": "bloom_real_time_market_data",
+    "port": 8301,
+    "api": 1
+  },
+  "02": {
+    "name": "Bloom Financial News",
+    "repository": "bloom-financial-news",
+    "package": "bloom_financial_news",
+    "port": 8302,
+    "api": 1
+  },
+  "03": {
+    "name": "Bloom Fundamental Analysis",
+    "repository": "bloom-fundamental-analysis",
+    "package": "bloom_fundamental_analysis",
+    "port": 8303,
+    "api": 1
+  },
+  "09": {
+    "name": "Bloom Economic Analysis",
+    "repository": "bloom-economic-analysis",
+    "package": "bloom_economic_analysis",
+    "port": 8309,
+    "api": 1
+  },
+  "10": {
+    "name": "Bloom Institutional Ownership",
+    "repository": "bloom-institutional-ownership",
+    "package": "bloom_institutional_ownership",
+    "port": 8310,
+    "api": 1
+  },
+  "11": {
+    "name": "Bloom Analyst Research",
+    "repository": "bloom-analyst-research",
+    "package": "bloom_analyst_research",
+    "port": 8311,
+    "api": 1
+  },
+  "16": {
+    "name": "Bloom Supply Chain Analysis",
+    "repository": "bloom-supply-chain-analysis",
+    "package": "bloom_supply_chain_analysis",
+    "port": 8316,
+    "api": 1
+  },
+  "17": {
+    "name": "Bloom Corporate Event Tracking",
+    "repository": "bloom-corporate-event-tracking",
+    "package": "bloom_corporate_event_tracking",
+    "port": 8317,
+    "api": 1
+  },
+  "19": {
+    "name": "Bloom Financial Communication",
+    "repository": "bloom-financial-communication",
+    "package": "bloom_financial_communication",
+    "port": 8319,
+    "api": 1
+  }
+}
