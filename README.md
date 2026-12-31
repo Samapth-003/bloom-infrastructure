@@ -1,5 +1,9 @@
 # Bloom Infrastructure
 
+[Open the public Bloom demo](https://samapth-003.github.io/bloom-infrastructure/) · [All 22 functions](terminal/README.md) · [Integration tests](terminal/tests)
+
+Run `python terminal/build.py --checkout --install` from this Git checkout to add all phases to the local launcher. The complete source archive already contains all nine sibling services.
+
 Phase 0 provides the central directory, roles, sessions, write audit, data validation and collection API, dashboard, local launcher and deployment configuration. Nine Phase 1 services can be checked out, changed, tested and released separately. The gateway calls their versioned HTTP interfaces. It imports no feature implementation.
 
 ## Run locally
@@ -123,4 +127,4 @@ This is a local development release. Multi-tenant isolation, licensed data conne
 
 ## Integrated dashboard
 
-[🔗 Bloom Terminal](https://github.com/Samapth-003/bloom-terminal) pins the nine services and the thirteen additional research and integration packages. Its builder writes an optional browser bundle to `bloom_infrastructure/static/terminal.js`. The gateway works independently without this file. Only install bundles built from trusted code. The dashboard runs the bundle in the signed-in session. The public demo uses fictional records and requires no account.
+[Bloom Terminal](terminal/README.md) integrates the nine services and the thirteen additional research and integration packages. Its builder writes an optional browser bundle to `bloom_infrastructure/static/terminal.js`. The gateway works independently without this file. Only install bundles built from trusted code. The dashboard runs the bundle in the signed-in session. The public demo uses fictional records and requires no account.

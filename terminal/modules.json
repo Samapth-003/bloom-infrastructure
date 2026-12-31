@@ -1,0 +1,216 @@
+{
+  "00": {
+    "name": "bloom-infrastructure",
+    "phase": 0,
+    "url": "https://github.com/Samapth-003/bloom-infrastructure",
+    "dependencies": []
+  },
+  "01": {
+    "name": "bloom-real-time-market-data",
+    "phase": 1,
+    "commit": "d3999401576ef12be9a5a685c157a3973080dec6",
+    "tree": "0315a93162347efa51913210998dcca3150aece9",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-real-time-market-data"
+  },
+  "02": {
+    "name": "bloom-financial-news",
+    "phase": 1,
+    "commit": "fb4ca7378ea6646f3f855a04c565dd31097ee723",
+    "tree": "c136ebab9675a19ac595983ba7a5a87302b98b4a",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-financial-news"
+  },
+  "03": {
+    "name": "bloom-fundamental-analysis",
+    "phase": 1,
+    "commit": "fcbea79734ae10cfd06d61f1c64e11b8456d3acf",
+    "tree": "b6562411e027e49e633309a7248eebc55ef55259",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-fundamental-analysis"
+  },
+  "04": {
+    "name": "bloom-technical-analysis",
+    "phase": 2,
+    "commit": "4c964fb80781d9055e5b04d9932aa7bfe436c246",
+    "tree": "04f6dc91d490a0358a2339430bd196bd099b63b8",
+    "dependencies": [
+      "01"
+    ],
+    "path": "packages/bloom-technical-analysis"
+  },
+  "05": {
+    "name": "bloom-stock-screening",
+    "phase": 2,
+    "commit": "2be457e286dafb6685082065e905f312aec65116",
+    "tree": "c95150f9d0f5ad3a0c0496faf708c3845c2633b8",
+    "dependencies": [
+      "01",
+      "03"
+    ],
+    "path": "packages/bloom-stock-screening"
+  },
+  "06": {
+    "name": "bloom-company-valuation",
+    "phase": 2,
+    "commit": "0c0197171eaffd240be24e0c6406a896834f0f2b",
+    "tree": "5511468ec3badf43daf4dbd23b9cc41dbd41c78b",
+    "dependencies": [
+      "01",
+      "03"
+    ],
+    "path": "packages/bloom-company-valuation"
+  },
+  "07": {
+    "name": "bloom-portfolio-management",
+    "phase": 2,
+    "commit": "93ea509095f4a1b6f73cfab69e474c11c5b2573c",
+    "tree": "0a657c59512349b2cbb968b94c92846d420d4683",
+    "dependencies": [
+      "01"
+    ],
+    "path": "packages/bloom-portfolio-management"
+  },
+  "08": {
+    "name": "bloom-risk-management",
+    "phase": 2,
+    "commit": "d9634949f640e4903327f95ef5d1fb1c64ee048a",
+    "tree": "64a7b03b9b53b7650678536545b1cfb2f4f2b8d0",
+    "dependencies": [
+      "01",
+      "07"
+    ],
+    "path": "packages/bloom-risk-management"
+  },
+  "09": {
+    "name": "bloom-economic-analysis",
+    "phase": 1,
+    "commit": "ee1fecd69213b3c5330e7334e795677b63ae2664",
+    "tree": "ede6f831396bc176b5510f9d124d3488266e8b9e",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-economic-analysis"
+  },
+  "10": {
+    "name": "bloom-institutional-ownership",
+    "phase": 1,
+    "commit": "5c0f00ba7f6c2b660912e8eaf1e1164863be6aec",
+    "tree": "d07cbb7dd5dfee213d349e44b3b998a3e826f86b",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-institutional-ownership"
+  },
+  "11": {
+    "name": "bloom-analyst-research",
+    "phase": 1,
+    "commit": "74e42d82d709fdb969cb63f6d7b8cd9925d90c6a",
+    "tree": "c3937a415ba36057a3556a0e3c790c71de041b4a",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-analyst-research"
+  },
+  "12": {
+    "name": "bloom-bond-analysis",
+    "phase": 2,
+    "commit": "d56b279f94f808f914d57533b5968336530af800",
+    "tree": "c1a3c48e4635c5cd978bc1e97dc9bc5007bd90ce",
+    "dependencies": [
+      "01",
+      "09"
+    ],
+    "path": "packages/bloom-bond-analysis"
+  },
+  "13": {
+    "name": "bloom-derivatives-analysis",
+    "phase": 2,
+    "commit": "42f86a2d5a64187c5619e70bf6eab216f0e3bc16",
+    "tree": "84d6ee25516e225defce85789b4dd47133272f8d",
+    "dependencies": [
+      "01"
+    ],
+    "path": "packages/bloom-derivatives-analysis"
+  },
+  "14": {
+    "name": "bloom-currency-monitoring",
+    "phase": 2,
+    "commit": "3b8d14db0d6287d628abb7779e7da6d4c505b280",
+    "tree": "b7a6df979e8fcd61eda8a9a0f6a0f0a769a4ba4c",
+    "dependencies": [
+      "01"
+    ],
+    "path": "packages/bloom-currency-monitoring"
+  },
+  "15": {
+    "name": "bloom-commodity-monitoring",
+    "phase": 2,
+    "commit": "11e928c9a9078e0c5078852dc19ddca673b864f0",
+    "tree": "c0add240620c56596653641f777be2d725b23c73",
+    "dependencies": [
+      "01"
+    ],
+    "path": "packages/bloom-commodity-monitoring"
+  },
+  "16": {
+    "name": "bloom-supply-chain-analysis",
+    "phase": 1,
+    "commit": "3c1845d5e34e868fa4df4aeb2d15d56640c412a9",
+    "tree": "8a49eec19c8168c061974412dcd80c4ec9b1aa8d",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-supply-chain-analysis"
+  },
+  "17": {
+    "name": "bloom-corporate-event-tracking",
+    "phase": 1,
+    "commit": "eb83b048dcf4c46aa675a9092230923fc6adf5c5",
+    "tree": "79e6bb6547c8dd10223892709afb23e9446c6005",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-corporate-event-tracking"
+  },
+  "18": {
+    "name": "bloom-news-analytics",
+    "phase": 2,
+    "commit": "617dcfd811c62dc5ed187d3e7484c21bf5eff704",
+    "tree": "db1fc2a76ce8d771cf0912c233dec47fe2f17501",
+    "dependencies": [
+      "02"
+    ],
+    "path": "packages/bloom-news-analytics"
+  },
+  "19": {
+    "name": "bloom-financial-communication",
+    "phase": 1,
+    "commit": "3faa7b0a623ef4b862c9fbcba779e7a3041f3711",
+    "tree": "da25edaf95d0ead1294034c19f3e42bd03ba8ba7",
+    "dependencies": [],
+    "url": "https://github.com/Samapth-003/bloom-financial-communication"
+  },
+  "21": {
+    "name": "bloom-automated-alerts",
+    "phase": 3,
+    "commit": "9eb86456130c2ea40174d9f06d750e64d2bb73be",
+    "tree": "a300e361d415a334eb4e4a8f86bda0d45b81bf0e",
+    "dependencies": [
+      "02",
+      "17"
+    ],
+    "path": "packages/bloom-automated-alerts"
+  },
+  "22": {
+    "name": "bloom-excel-api-integration",
+    "phase": 3,
+    "commit": "51f9850c2f447534578ebd05fa23a533d747b7e8",
+    "tree": "af824ec462d4dad206df45f031b9f62036910e2c",
+    "dependencies": [],
+    "path": "packages/bloom-excel-api-integration"
+  },
+  "23": {
+    "name": "bloom-ai-research",
+    "phase": 3,
+    "commit": "b31f4a55cdcb4167f4fa12a100715dacd191525f",
+    "tree": "ad85e9cf3cdbb5f883c431dbaa713d70ece1776f",
+    "dependencies": [
+      "02",
+      "03",
+      "11",
+      "17"
+    ],
+    "path": "packages/bloom-ai-research"
+  }
+}

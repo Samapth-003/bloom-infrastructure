@@ -1,0 +1,24 @@
+{
+  "name": "bloom-automated-alerts",
+  "version": "0.1.0",
+  "description": "Bloom Automated Alerts",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test index.test.js",
+    "example": "node cli.js example.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Samapth-003/bloom-infrastructure.git",
+    "directory": "terminal/packages/bloom-automated-alerts"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "example.json"
+  ]
+}

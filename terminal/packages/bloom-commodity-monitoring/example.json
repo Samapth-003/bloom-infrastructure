@@ -1,0 +1,918 @@
+{
+  "quotes": [
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 1424.4
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 1449.65
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 1471.01
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 1485.39
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 1491.1
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 1488.12
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 1478.01
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 1463.49
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 1447.69
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 853.1
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 863.45
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 869.98
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 871.23
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 866.65
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 856.71
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 842.88
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 827.25
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 812.12
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 524.35
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 525.7
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 524.93
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 521.44
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 515.14
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 506.56
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 496.74
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 487.04
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 478.91
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 2198.75
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 2194.04
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 2185.27
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 2170.27
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 2148.73
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 2122.52
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 2095.4
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 2072.25
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 2057.98
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 670.4
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 671.94
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 673.56
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 674.33
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 673.81
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 672.2
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 670.26
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 669.08
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 669.78
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 392.2
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 396.84
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 401.49
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 405.37
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 408.02
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 409.38
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 409.73
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 409.63
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 409.7
+    },
+    {
+      "uid": "demo-01-756",
+      "entity": "IN-0006",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 399.45,
+      "previous_close": 392.2,
+      "volume": 64700
+    },
+    {
+      "uid": "demo-01-630",
+      "entity": "IN-0005",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 659.52,
+      "previous_close": 670.4,
+      "volume": 75800
+    },
+    {
+      "uid": "demo-01-504",
+      "entity": "IN-0004",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 2216.5,
+      "previous_close": 2198.75,
+      "volume": 64700
+    },
+    {
+      "uid": "demo-01-378",
+      "entity": "IN-0003",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 532.97,
+      "previous_close": 524.35,
+      "volume": 56700
+    },
+    {
+      "uid": "demo-01-252",
+      "entity": "IN-0002",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 846.55,
+      "previous_close": 853.1,
+      "volume": 36300
+    },
+    {
+      "uid": "demo-01-126",
+      "entity": "IN-0001",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 1453.23,
+      "previous_close": 1424.4,
+      "volume": 9600
+    }
+  ],
+  "commodities": [
+    {
+      "name": "Copper",
+      "unit": "kg",
+      "entity": "CU",
+      "observations": [
+        {
+          "at": "2026-11-26T10:00:00Z",
+          "price": 770.0,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-27T10:00:00Z",
+          "price": 773.968,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-30T10:00:00Z",
+          "price": 777.7228,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-01T10:00:00Z",
+          "price": 781.0645,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-02T10:00:00Z",
+          "price": 783.8188,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-03T10:00:00Z",
+          "price": 785.8479,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-04T10:00:00Z",
+          "price": 787.0593,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-07T10:00:00Z",
+          "price": 787.411,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-08T10:00:00Z",
+          "price": 786.9149,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-09T10:00:00Z",
+          "price": 785.6351,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-10T10:00:00Z",
+          "price": 783.6848,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-11T10:00:00Z",
+          "price": 781.2188,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-14T10:00:00Z",
+          "price": 778.4239,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-15T10:00:00Z",
+          "price": 775.5074,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-16T10:00:00Z",
+          "price": 772.6841,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-17T10:00:00Z",
+          "price": 770.1632,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-18T10:00:00Z",
+          "price": 768.1347,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-21T10:00:00Z",
+          "price": 766.7584,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-22T10:00:00Z",
+          "price": 766.1534,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-23T10:00:00Z",
+          "price": 766.3908,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-24T10:00:00Z",
+          "price": 767.4893,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-25T10:00:00Z",
+          "price": 769.4142,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-28T10:00:00Z",
+          "price": 772.0792,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-29T10:00:00Z",
+          "price": 775.3523,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-30T10:00:00Z",
+          "price": 779.0633,
+          "source": "Fictional series"
+        }
+      ]
+    },
+    {
+      "name": "Cotton",
+      "unit": "kg",
+      "entity": "COT",
+      "observations": [
+        {
+          "at": "2026-11-26T10:00:00Z",
+          "price": 167.4992,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-27T10:00:00Z",
+          "price": 167.934,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-30T10:00:00Z",
+          "price": 168.1936,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-01T10:00:00Z",
+          "price": 168.2689,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-02T10:00:00Z",
+          "price": 168.1626,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-03T10:00:00Z",
+          "price": 167.8884,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-04T10:00:00Z",
+          "price": 167.4705,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-07T10:00:00Z",
+          "price": 166.942,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-08T10:00:00Z",
+          "price": 166.3431,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-09T10:00:00Z",
+          "price": 165.7182,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-10T10:00:00Z",
+          "price": 165.1132,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-11T10:00:00Z",
+          "price": 164.573,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-14T10:00:00Z",
+          "price": 164.1383,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-15T10:00:00Z",
+          "price": 163.8434,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-16T10:00:00Z",
+          "price": 163.7137,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-17T10:00:00Z",
+          "price": 163.7646,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-18T10:00:00Z",
+          "price": 164.0,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-21T10:00:00Z",
+          "price": 164.4125,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-22T10:00:00Z",
+          "price": 164.9835,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-23T10:00:00Z",
+          "price": 165.6849,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-24T10:00:00Z",
+          "price": 166.4801,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-25T10:00:00Z",
+          "price": 167.327,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-28T10:00:00Z",
+          "price": 168.1799,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-29T10:00:00Z",
+          "price": 168.9931,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-30T10:00:00Z",
+          "price": 169.7233,
+          "source": "Fictional series"
+        }
+      ]
+    },
+    {
+      "name": "Steel",
+      "unit": "tonne",
+      "entity": "STL",
+      "observations": [
+        {
+          "at": "2026-11-26T10:00:00Z",
+          "price": 54070.7432,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-27T10:00:00Z",
+          "price": 53982.3229,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-30T10:00:00Z",
+          "price": 53847.5769,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-01T10:00:00Z",
+          "price": 53677.1986,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-02T10:00:00Z",
+          "price": 53484.0965,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-03T10:00:00Z",
+          "price": 53282.5923,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-04T10:00:00Z",
+          "price": 53087.53,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-07T10:00:00Z",
+          "price": 52913.3529,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-08T10:00:00Z",
+          "price": 52773.2059,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-09T10:00:00Z",
+          "price": 52678.1182,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-10T10:00:00Z",
+          "price": 52636.3172,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-11T10:00:00Z",
+          "price": 52652.7172,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-14T10:00:00Z",
+          "price": 52728.6141,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-15T10:00:00Z",
+          "price": 52861.6043,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-16T10:00:00Z",
+          "price": 53045.7346,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-17T10:00:00Z",
+          "price": 53271.872,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-18T10:00:00Z",
+          "price": 53528.2717,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-21T10:00:00Z",
+          "price": 53801.3076,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-22T10:00:00Z",
+          "price": 54076.3189,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-23T10:00:00Z",
+          "price": 54338.5222,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-24T10:00:00Z",
+          "price": 54573.9304,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-25T10:00:00Z",
+          "price": 54770.2222,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-28T10:00:00Z",
+          "price": 54917.5088,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-29T10:00:00Z",
+          "price": 55008.9478,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-30T10:00:00Z",
+          "price": 55041.1695,
+          "source": "Fictional series"
+        }
+      ]
+    },
+    {
+      "name": "Wheat",
+      "unit": "quintal",
+      "entity": "WHT",
+      "observations": [
+        {
+          "at": "2026-11-26T10:00:00Z",
+          "price": 2305.8424,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-27T10:00:00Z",
+          "price": 2297.1307,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-11-30T10:00:00Z",
+          "price": 2288.6976,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-01T10:00:00Z",
+          "price": 2281.1674,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-02T10:00:00Z",
+          "price": 2275.1084,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-03T10:00:00Z",
+          "price": 2270.9974,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-04T10:00:00Z",
+          "price": 2269.1903,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-07T10:00:00Z",
+          "price": 2269.8993,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-08T10:00:00Z",
+          "price": 2273.1805,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-09T10:00:00Z",
+          "price": 2278.9301,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-10T10:00:00Z",
+          "price": 2286.8906,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-11T10:00:00Z",
+          "price": 2296.6672,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-14T10:00:00Z",
+          "price": 2307.7522,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-15T10:00:00Z",
+          "price": 2319.5564,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-16T10:00:00Z",
+          "price": 2331.446,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-17T10:00:00Z",
+          "price": 2342.7818,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-18T10:00:00Z",
+          "price": 2352.9592,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-21T10:00:00Z",
+          "price": 2361.4455,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-22T10:00:00Z",
+          "price": 2367.8132,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-23T10:00:00Z",
+          "price": 2371.7664,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-24T10:00:00Z",
+          "price": 2373.1594,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-25T10:00:00Z",
+          "price": 2372.0058,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-28T10:00:00Z",
+          "price": 2368.4774,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-29T10:00:00Z",
+          "price": 2362.8936,
+          "source": "Fictional series"
+        },
+        {
+          "at": "2026-12-30T10:00:00Z",
+          "price": 2355.7017,
+          "source": "Fictional series"
+        }
+      ]
+    }
+  ]
+}

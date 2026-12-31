@@ -1,0 +1,684 @@
+{
+  "quotes": [
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 1424.4
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 1449.65
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 1471.01
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 1485.39
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 1491.1
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 1488.12
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 1478.01
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 1463.49
+    },
+    {
+      "entity": "IN-0001",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 1447.69
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 853.1
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 863.45
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 869.98
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 871.23
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 866.65
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 856.71
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 842.88
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 827.25
+    },
+    {
+      "entity": "IN-0002",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 812.12
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 524.35
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 525.7
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 524.93
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 521.44
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 515.14
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 506.56
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 496.74
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 487.04
+    },
+    {
+      "entity": "IN-0003",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 478.91
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 2198.75
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 2194.04
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 2185.27
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 2170.27
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 2148.73
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 2122.52
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 2095.4
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 2072.25
+    },
+    {
+      "entity": "IN-0004",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 2057.98
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 670.4
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 671.94
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 673.56
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 674.33
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 673.81
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 672.2
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 670.26
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 669.08
+    },
+    {
+      "entity": "IN-0005",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 669.78
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-29T10:00:00Z",
+      "price": 392.2
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-28T10:00:00Z",
+      "price": 396.84
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-25T10:00:00Z",
+      "price": 401.49
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-24T10:00:00Z",
+      "price": 405.37
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-23T10:00:00Z",
+      "price": 408.02
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-22T10:00:00Z",
+      "price": 409.38
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-21T10:00:00Z",
+      "price": 409.73
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-18T10:00:00Z",
+      "price": 409.63
+    },
+    {
+      "entity": "IN-0006",
+      "source": "Fictional close",
+      "at": "2026-12-17T10:00:00Z",
+      "price": 409.7
+    },
+    {
+      "uid": "demo-01-756",
+      "entity": "IN-0006",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 399.45,
+      "previous_close": 392.2,
+      "volume": 64700
+    },
+    {
+      "uid": "demo-01-630",
+      "entity": "IN-0005",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 659.52,
+      "previous_close": 670.4,
+      "volume": 75800
+    },
+    {
+      "uid": "demo-01-504",
+      "entity": "IN-0004",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 2216.5,
+      "previous_close": 2198.75,
+      "volume": 64700
+    },
+    {
+      "uid": "demo-01-378",
+      "entity": "IN-0003",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 532.97,
+      "previous_close": 524.35,
+      "volume": 56700
+    },
+    {
+      "uid": "demo-01-252",
+      "entity": "IN-0002",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 846.55,
+      "previous_close": 853.1,
+      "volume": 36300
+    },
+    {
+      "uid": "demo-01-126",
+      "entity": "IN-0001",
+      "at": "2026-12-30T10:00:00Z",
+      "source": "Simulated tape",
+      "url": null,
+      "price": 1453.23,
+      "previous_close": 1424.4,
+      "volume": 9600
+    }
+  ],
+  "economics": [
+    {
+      "uid": "demo-09-6",
+      "entity": "IN",
+      "at": "2026-12-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Consumer inflation",
+      "period": "2026-11",
+      "value": 4.0,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-24",
+      "entity": "IN",
+      "at": "2026-12-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Exports",
+      "period": "2026-11",
+      "value": 40.0,
+      "unit": "USD bn"
+    },
+    {
+      "uid": "demo-09-18",
+      "entity": "IN",
+      "at": "2026-12-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Industrial output",
+      "period": "2026-11",
+      "value": 152.0,
+      "unit": "index"
+    },
+    {
+      "uid": "demo-09-12",
+      "entity": "IN",
+      "at": "2026-12-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Policy rate",
+      "period": "2026-11",
+      "value": 5.5,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-5",
+      "entity": "IN",
+      "at": "2026-11-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Consumer inflation",
+      "period": "2026-10",
+      "value": 4.3,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-23",
+      "entity": "IN",
+      "at": "2026-11-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Exports",
+      "period": "2026-10",
+      "value": 39.0,
+      "unit": "USD bn"
+    },
+    {
+      "uid": "demo-09-17",
+      "entity": "IN",
+      "at": "2026-11-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Industrial output",
+      "period": "2026-10",
+      "value": 149.0,
+      "unit": "index"
+    },
+    {
+      "uid": "demo-09-11",
+      "entity": "IN",
+      "at": "2026-11-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Policy rate",
+      "period": "2026-10",
+      "value": 5.5,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-4",
+      "entity": "IN",
+      "at": "2026-10-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Consumer inflation",
+      "period": "2026-09",
+      "value": 4.1,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-22",
+      "entity": "IN",
+      "at": "2026-10-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Exports",
+      "period": "2026-09",
+      "value": 36.0,
+      "unit": "USD bn"
+    },
+    {
+      "uid": "demo-09-16",
+      "entity": "IN",
+      "at": "2026-10-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Industrial output",
+      "period": "2026-09",
+      "value": 151.0,
+      "unit": "index"
+    },
+    {
+      "uid": "demo-09-10",
+      "entity": "IN",
+      "at": "2026-10-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Policy rate",
+      "period": "2026-09",
+      "value": 5.75,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-9",
+      "entity": "IN",
+      "at": "2026-09-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Policy rate",
+      "period": "2026-08",
+      "value": 5.75,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-3",
+      "entity": "IN",
+      "at": "2026-09-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Consumer inflation",
+      "period": "2026-08",
+      "value": 4.4,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-21",
+      "entity": "IN",
+      "at": "2026-09-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Exports",
+      "period": "2026-08",
+      "value": 38.0,
+      "unit": "USD bn"
+    },
+    {
+      "uid": "demo-09-15",
+      "entity": "IN",
+      "at": "2026-09-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Industrial output",
+      "period": "2026-08",
+      "value": 147.0,
+      "unit": "index"
+    },
+    {
+      "uid": "demo-09-8",
+      "entity": "IN",
+      "at": "2026-08-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Policy rate",
+      "period": "2026-07",
+      "value": 6.0,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-20",
+      "entity": "IN",
+      "at": "2026-08-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Exports",
+      "period": "2026-07",
+      "value": 37.0,
+      "unit": "USD bn"
+    },
+    {
+      "uid": "demo-09-2",
+      "entity": "IN",
+      "at": "2026-08-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Consumer inflation",
+      "period": "2026-07",
+      "value": 4.8,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-14",
+      "entity": "IN",
+      "at": "2026-08-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Industrial output",
+      "period": "2026-07",
+      "value": 142.0,
+      "unit": "index"
+    },
+    {
+      "uid": "demo-09-7",
+      "entity": "IN",
+      "at": "2026-07-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Policy rate",
+      "period": "2026-06",
+      "value": 6.0,
+      "unit": "%"
+    },
+    {
+      "uid": "demo-09-19",
+      "entity": "IN",
+      "at": "2026-07-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Exports",
+      "period": "2026-06",
+      "value": 35.0,
+      "unit": "USD bn"
+    },
+    {
+      "uid": "demo-09-13",
+      "entity": "IN",
+      "at": "2026-07-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Industrial output",
+      "period": "2026-06",
+      "value": 144.0,
+      "unit": "index"
+    },
+    {
+      "uid": "demo-09-1",
+      "entity": "IN",
+      "at": "2026-07-12T10:00:00Z",
+      "source": "Example economic bulletin",
+      "url": null,
+      "indicator": "Consumer inflation",
+      "period": "2026-06",
+      "value": 4.2,
+      "unit": "%"
+    }
+  ],
+  "bonds": [
+    {
+      "name": "Sample A",
+      "years": 2,
+      "face": 1000,
+      "couponPct": 6,
+      "yieldPct": 6
+    },
+    {
+      "name": "Sample B",
+      "years": 5,
+      "face": 1000,
+      "couponPct": 7,
+      "yieldPct": 6.5
+    },
+    {
+      "name": "Sample C",
+      "years": 7,
+      "face": 1000,
+      "couponPct": 6,
+      "yieldPct": 7.5
+    },
+    {
+      "name": "Sample D",
+      "years": 10,
+      "face": 1000,
+      "couponPct": 0,
+      "yieldPct": 6.25
+    }
+  ]
+}
