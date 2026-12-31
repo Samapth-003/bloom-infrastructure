@@ -1,6 +1,6 @@
 # Bloom Automated Alerts
 
-Phase 3 · Function 21 · [Open the fictional demo](https://samapth-003.github.io/bloom-terminal/?module=21)
+Phase 3 · Function 21 · [Open the fictional demo](https://samapth-003.github.io/bloom-infrastructure/?module=21)
 
 Match published news and event notices by company and optional phrase. Stable source IDs suppress repeats. The terminal checks the connected feeds while the tab is open.
 
@@ -28,4 +28,4 @@ Upstream data comes from [02](https://github.com/Samapth-003/bloom-financial-new
 
 Pass the returned `seen` array into a later call after acknowledgement. Reset it for a different rule. The caller schedules repeated checks.
 
-[The integrated dashboard](https://github.com/Samapth-003/bloom-terminal) pins this package by commit. Test changes here first, update its pin, then rebuild the dashboard. Examples are fictional and for descriptive research only.
+[The integrated dashboard](https://github.com/Samapth-003/bloom-infrastructure/tree/main/terminal) includes this package. Test changes here, update the copy under `terminal/packages` and rebuild the dashboard. Examples are fictional and for descriptive research only.
