@@ -1,6 +1,6 @@
 # Bloom Excel/API Integration
 
-Phase 3 · Function 22 · [Open the fictional demo](https://samapth-003.github.io/bloom-terminal/?module=22)
+Phase 3 · Function 22 · [Open the fictional demo](https://samapth-003.github.io/bloom-infrastructure/?module=22)
 
 Turn a Bloom API view into rows for JSON or an Excel workbook. Text is stored as inline strings. Nested fields become JSON. The export uses the selected data only.
 
@@ -28,4 +28,4 @@ Upstream data comes from Any Phase 1 view. Supply `records` as illustrated in [e
 
 Run `node cli.js example.json --xlsx > bloom.xlsx` in a binary-safe shell. The library also exposes `workbook({records})` as a Uint8Array and `await fromAPI(getView, id)`. Pass a function that requests a relative API v1 path in your own authenticated client. The helper follows offsets up to 100,000 rows. Export a stable snapshot to avoid concurrent updates between pages.
 
-[The integrated dashboard](https://github.com/Samapth-003/bloom-terminal) pins this package by commit. Test changes here first, update its pin, then rebuild the dashboard. Examples are fictional and for descriptive research only.
+[The integrated dashboard](https://github.com/Samapth-003/bloom-infrastructure/tree/main/terminal) includes this package. Test changes here, update the copy under `terminal/packages` and rebuild the dashboard. Examples are fictional and for descriptive research only.
