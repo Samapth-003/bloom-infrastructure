@@ -44,8 +44,9 @@ closers.push(() => browser.close(), () => { site.closeAllConnections(); site.clo
 const faults = [];
 async function open(options) {
   const context = await browser.newContext(options), page = await context.newPage();
-  page.on("pageerror", (e) => faults.push(`${page.url()} ${e.message}`));
-  page.on("console", (m) => { if (m.type() === "error" && !/status of (4|503)|ERR_CONNECTION|ERR_INTERNET_DISCONNECTED/.test(m.text())) faults.push(`${page.url()} ${m.text()}`); });
+  // WebKit reports a chart that is drawn one frame later as an error; nothing is lost
+  page.on("pageerror", (e) => { if (!/^ResizeObserver loop completed/.test(e.message)) faults.push(`${page.url()} ${e.message}`); });
+  page.on("console", (m) => { if (m.type() === "error" && !/status of (4|503)|ERR_CONNECTION|Connection refused|ResizeObserver loop completed/.test(m.text())) faults.push(`${page.url()} ${m.text()}`); });
   return { context, page };
 }
 const settle = (page) => page.waitForFunction(() => document.querySelector("main h1, main h2") && !/Loading…|लोड हो/.test(document.querySelector("main").innerText));
