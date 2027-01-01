@@ -1,0 +1,22 @@
+name: Safari check
+on:
+  push:
+    branches: [claude/safari-check]
+permissions:
+  contents: read
+concurrency:
+  group: safari-check
+  cancel-in-progress: true
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false, path: check }
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - run: bash check/safari/run.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: out, retention-days: 3 }
