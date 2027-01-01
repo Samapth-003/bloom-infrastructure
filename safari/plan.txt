@@ -1,6 +1,6 @@
-mac sites all
 mac dash all
+mac sites all
 iPhone dash all
 iPhone sites all
-iPad dash all
-iPad sites all
+iPad dash 17,23
+iPad sites ai-research,corporate-event-tracking

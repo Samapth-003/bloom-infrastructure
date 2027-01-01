@@ -3,14 +3,14 @@ set -u
 sw_vers; /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" /Applications/Safari.app/Contents/Info.plist
 D=$1; UDID=
 if [ $D != mac ]; then
-  UDID=$(xcrun simctl list devices available | sed -n '/iOS 26.5/,/tvOS/p' | grep -E "$([ $D = iPhone ] && echo 'iPhone 17e' || echo 'iPad mini')" | grep -oE '[0-9A-F-]{36}' | head -1)
+  UDID=$(xcrun simctl list devices available | sed -n '/-- iOS 26/,/-- [tvw]/p' | grep -E "$([ $D = iPhone ] && echo 'iPhone 1[67]e' || echo 'iPad mini')" | grep -oE '[0-9A-F-]{36}' | tail -1); xcrun simctl list devices available | grep $UDID
   (xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b > /dev/null; echo "booted $(date +%T)"; xcrun simctl openurl $UDID https://example.com) &
   BOOT=$!
 fi
 export UDID
 mkdir -p out fns; cd fns
 for n in infrastructure $(grep -o '"repository": *"[^"]*"' ../check/docs/catalog.json | sed 's/.*"bloom-\(.*\)"/\1/'); do
-  [ -d bloom-$n ] || git clone -q --depth 1 -b claude/safari-fixes https://github.com/Samapth-003/bloom-$n 2>/dev/null || git clone -q --depth 1 -b claude/check-fixes https://github.com/Samapth-003/bloom-$n 2>/dev/null || git clone -q --depth 1 https://github.com/Samapth-003/bloom-$n || echo "no bloom-$n"
+  [ -d bloom-$n ] || git clone -q --depth 1 -b claude/safari-fixes https://github.com/Samapth-003/bloom-$n 2>/dev/null || git clone -q --depth 1 https://github.com/Samapth-003/bloom-$n || echo "no bloom-$n"
 done
 ls | wc -l; cd ..
 node check/safari/serve.mjs fns 9000 > out/serve.log 2>&1 &

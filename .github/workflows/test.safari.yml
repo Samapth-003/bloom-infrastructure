@@ -11,8 +11,11 @@ jobs:
   safari:
     strategy:
       fail-fast: false
-      matrix: { device: [mac, iPhone, iPad] }
-    runs-on: macos-latest
+      matrix:
+        device: [mac, iPhone, iPad]
+        runner: [macos-26, macos-26-intel]
+        exclude: [{ device: iPad, runner: macos-26-intel }]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
@@ -22,4 +25,4 @@ jobs:
       - run: bash check/safari/run.sh ${{ matrix.device }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "shots-${{ matrix.device }}", path: out, retention-days: 3 }
+        with: { name: "shots-${{ matrix.device }}-${{ matrix.runner }}", path: out, retention-days: 3 }
