@@ -9,6 +9,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   safari:
+    strategy:
+      fail-fast: false
+      matrix: { device: [mac, iPhone, iPad] }
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -16,7 +19,7 @@ jobs:
         with: { persist-credentials: false, path: check }
       - uses: actions/setup-node@v6
         with: { node-version: 24 }
-      - run: bash check/safari/run.sh
+      - run: bash check/safari/run.sh ${{ matrix.device }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: shots, path: out, retention-days: 3 }
+        with: { name: "shots-${{ matrix.device }}", path: out, retention-days: 3 }

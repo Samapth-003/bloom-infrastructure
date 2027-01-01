@@ -1,5 +1,5 @@
-mac sites technical-analysis,portfolio-management
-mac dash 07,22
-iPhone sites technical-analysis,portfolio-management
+mac dash 07,04,22
+iPhone sites portfolio-management
 iPhone dash 07,22
 iPad sites portfolio-management
+iPad dash 07

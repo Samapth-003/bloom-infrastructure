@@ -1,6 +1,6 @@
 import { writeFileSync, readFileSync, readdirSync } from "node:fs";
 const [device, what, pages = "all"] = process.argv.slice(2), W = "http://localhost:4444", z = (t) => new Promise((r) => setTimeout(r, t));
-const cap = { browserName: "safari" }; if (device !== "mac") Object.assign(cap, { platformName: "iOS", "safari:useSimulator": true, "safari:deviceType": device });
+const cap = { browserName: "safari" }; if (device !== "mac") Object.assign(cap, { platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": process.env.UDID });
 const rq = async (m, p, b) => { const r = await fetch(W + p, { method: m, body: b && JSON.stringify(b), headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(240000) }); const j = await r.json(); if (j.value?.error) throw new Error(j.value.error + ": " + (j.value.message ?? "").slice(0, 300)); return j.value; };
 let S; for (let i = 0; i < 3 && !S; i++) try { S = await rq("POST", "/session", { capabilities: { alwaysMatch: cap } }); } catch (e) { console.log("session", e.message); await z(8000); }
 if (!S) process.exit(1);
@@ -12,7 +12,8 @@ const look = () => js(() => { const w = document.documentElement.clientWidth, se
   return { w, over: document.documentElement.scrollWidth - w, scale: window.visualViewport?.scale, text: document.body.innerText.length,
     out: [...document.querySelectorAll("body *")].filter((e) => seen(e) && e.getBoundingClientRect().right > w + 1 && !e.closest(".table-box,.tabs,.sr,svg,[class*=scroll],table")).slice(0, 4).map((e) => e.tagName + "." + e.className + " " + Math.round(e.getBoundingClientRect().right)),
     zoom: [...new Set([...document.querySelectorAll("input,select,textarea")].filter((e) => seen(e) && !/checkbox|radio|file|range/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.tagName + " " + getComputedStyle(e).fontSize))],
-    bad: (document.body.innerText.match(/Invalid Date|\bNaN\b|undefined|\[object/g) ?? []).slice(0, 3), errors: (window.__e ?? []).splice(0, 5) }; });
+    short: document.body.innerText.length < 80 ? document.body.innerText : undefined, frame: (() => { const f = document.querySelector("iframe"); return f ? f.style.cssText + " " + f.offsetHeight : undefined; })(),
+    bad: (document.body.innerText.match(/Invalid Date|\bNaN\b|undefined|\[object/g) ?? []).slice(0, 3), errors: (window.__e ?? []).splice(0).filter((e) => !/ResizeObserver loop/.test(e)).slice(0, 5) }; });
 const tell = (n, r) => console.log((r.over > 0 || r.out.length || r.zoom.length || r.bad.length || r.errors.length || r.text < 80 ? "!! " : "ok ") + n + " " + JSON.stringify(r));
 if (device === "mac") await rq("POST", s + "/window/rect", { x: 0, y: 0, width: 1280, height: 860 }).catch(() => {});
 const TABS = "[role=tab],.tabs button,.tabs a";
@@ -25,9 +26,9 @@ try {
     } catch (e) { console.log("!! " + d + " " + e.message); }
   } else {
     const B = "http://localhost:8300/", pw = /password (\S+)/.exec(readFileSync("out/demo.log", "utf8"))[1];
-    await go(B); await settle(); const el = async (q) => Object.values(await rq("POST", s + "/element", { using: "css selector", value: q }))[0];
-    await rq("POST", `${s}/element/${await el("input[name=name]")}/value`, { text: "demo" }); await rq("POST", `${s}/element/${await el("input[name=password]")}/value`, { text: pw });
-    await js(() => document.querySelector("form button").click()); await z(2500);
+    await go(B); await settle(); await shot("login");
+    await js((pw) => { for (const [n, v] of [["name", "demo"], ["password", pw]]) { const e = document.querySelector(`input[name=${n}]`); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); } }, pw);
+    await js(() => document.querySelector("form button").click()); await z(3000); console.log("signed in", JSON.stringify(await js(() => [document.body.innerText.slice(0, 200), location.href, document.cookie, isSecureContext])));
     for (const r of ["", "functions", "calendar", "messages", "settings", "manage"]) { await go(B + "#/" + r); await settle(); tell("dash " + (r || "home"), await look()); await shot("dash-" + (r || "home")); }
     const inside = async (id) => { await rq("POST", s + "/frame", { id: null }); await go(B + "#/"); await z(500); await go(B + "#/f/" + id); await z(2500); tell(`dash ${id} outer`, await look()); await rq("POST", s + "/frame", { id: 0 }); };
     for (const id of pages === "all" ? "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 21 22 23".split(" ") : pages.split(",")) try { await inside(id); await settle(); tell(`dash ${id} inner`, await look()); await rq("POST", s + "/frame", { id: null }); await shot("dash-" + id); } catch (e) { console.log(`!! dash ${id} ${e.message}`); }
