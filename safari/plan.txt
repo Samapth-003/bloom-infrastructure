@@ -1,6 +1,6 @@
+iPhone sites company-valuation,technical-analysis,ai-research,corporate-event-tracking
+iPhone dash 17,23
+iPad sites ai-research,corporate-event-tracking
+iPad dash 17,23
 mac dash all
 mac sites all
-iPhone dash all
-iPhone sites all
-iPad dash 17,23
-iPad sites ai-research,corporate-event-tracking

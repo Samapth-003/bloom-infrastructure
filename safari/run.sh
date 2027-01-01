@@ -10,7 +10,7 @@ fi
 export UDID
 mkdir -p out fns; cd fns
 for n in infrastructure $(grep -o '"repository": *"[^"]*"' ../check/docs/catalog.json | sed 's/.*"bloom-\(.*\)"/\1/'); do
-  [ -d bloom-$n ] || git clone -q --depth 1 -b claude/safari-fixes https://github.com/Samapth-003/bloom-$n 2>/dev/null || git clone -q --depth 1 https://github.com/Samapth-003/bloom-$n || echo "no bloom-$n"
+  [ -d bloom-$n ] || git clone -q --depth 1 -b claude/phone-fit https://github.com/Samapth-003/bloom-$n 2>/dev/null || git clone -q --depth 1 https://github.com/Samapth-003/bloom-$n || echo "no bloom-$n"
 done
 ls | wc -l; cd ..
 node check/safari/serve.mjs fns 9000 > out/serve.log 2>&1 &
