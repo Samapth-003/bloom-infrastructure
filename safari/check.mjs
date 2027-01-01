@@ -2,7 +2,7 @@ import { writeFileSync, readFileSync, readdirSync } from "node:fs";
 const [device, what, pages = "all"] = process.argv.slice(2), W = "http://localhost:4444", z = (t) => new Promise((r) => setTimeout(r, t));
 const cap = { browserName: "safari" }; if (device !== "mac") Object.assign(cap, { platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": process.env.UDID });
 const rq = async (m, p, b) => { const r = await fetch(W + p, { method: m, body: b && JSON.stringify(b), headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(240000) }); const j = await r.json(); if (j.value?.error) throw new Error(j.value.error + ": " + (j.value.message ?? "").slice(0, 300)); return j.value; };
-let S; for (let i = 0; i < 3 && !S; i++) try { S = await rq("POST", "/session", { capabilities: { alwaysMatch: cap } }); } catch (e) { console.log("session", e.message); await z(8000); }
+let S; for (let i = 0; i < 8 && !S; i++) try { S = await rq("POST", "/session", { capabilities: { alwaysMatch: cap } }); } catch (e) { console.log("session", e.message); await z(8000); }
 if (!S) process.exit(1);
 console.log(JSON.stringify(S.capabilities).slice(0, 400));
 const s = "/session/" + S.sessionId, go = (url) => rq("POST", s + "/url", { url }), js = (f, ...args) => rq("POST", s + "/execute/sync", { script: `return (${f})(...arguments)`, args });

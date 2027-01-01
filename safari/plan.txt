@@ -1,5 +1,6 @@
-mac dash 07,04,22
-iPhone sites portfolio-management
-iPhone dash 07,22
-iPad sites portfolio-management
-iPad dash 07
+mac sites all
+mac dash all
+iPhone dash all
+iPhone sites all
+iPad dash all
+iPad sites all
