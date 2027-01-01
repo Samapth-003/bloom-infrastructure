@@ -127,7 +127,7 @@ try {
   await page.getByRole("button", { name: "साइन आउट करें" }).click(); await page.getByRole("button", { name: "साइन इन करें" }).waitFor(); await page.goto(base + "#/"); await page.reload(); await page.getByRole("button", { name: "साइन इन करें" }).waitFor();
   await layout(page, "sign in");
   // Offline: the saved shell opens and says so instead of showing sample data
-  await page.waitForFunction(async () => (await navigator.serviceWorker.ready).active?.state === "activated"); await page.reload(); await context.setOffline(true); await page.reload(); await page.getByText("Bloom cannot be reached").waitFor();
+  await page.waitForFunction(async () => (await navigator.serviceWorker.ready).active?.state === "activated"); await page.reload(); gateway.server.close(); gateway.server.closeAllConnections(); await page.reload(); await page.getByText("Bloom cannot be reached").waitFor();
   console.log("ok  language, theme, sign out, offline message");
   assert.deepEqual(faults, []);
   console.log("ok  no page errors");
