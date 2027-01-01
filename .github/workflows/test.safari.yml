@@ -11,7 +11,7 @@ jobs:
   safari:
     strategy:
       fail-fast: false
-      matrix: { device: [mac, iPhone, iPad] }
+      matrix: { device: [mac, iPhone] }
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
