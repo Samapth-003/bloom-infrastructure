@@ -1,10 +1,12 @@
-FROM python:3.12-slim
+FROM node:24-slim
 WORKDIR /app
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 BIND=0.0.0.0 PORT=8300 MODULE_DB=/state/module.db
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && mkdir /state && chown 1000:1000 /state
-COPY bloom_infrastructure/ ./bloom_infrastructure/
-USER 1000:1000
+COPY package.json bloom.js ./
+COPY gateway ./gateway
+COPY docs ./docs
+RUN mkdir /state && chown node:node /state
+ENV NODE_ENV=production BIND=0.0.0.0 PORT=8300 STATE=/state
+USER node
+VOLUME /state
 EXPOSE 8300
-HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8300/healthz',timeout=3)"
-CMD ["python","-m","bloom_infrastructure.app"]
+HEALTHCHECK --interval=30s --timeout=5s CMD ["node", "-e", "fetch('http://127.0.0.1:8300/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+CMD ["node", "bloom.js", "start", "--no-open"]
