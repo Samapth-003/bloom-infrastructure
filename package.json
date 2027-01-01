@@ -1,0 +1,14 @@
+{
+  "name": "bloom-infrastructure",
+  "version": "2.0.0",
+  "description": "Bloom gateway, roles, function registry and dashboard",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node bloom.js start",
+    "demo": "node bloom.js demo",
+    "test": "node --test \"test/*.test.js\"",
+    "test:browser": "node test/browser.mjs"
+  }
+}
