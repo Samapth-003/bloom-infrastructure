@@ -165,6 +165,10 @@ async function api(path, body) {
   if (!res.ok) {
     if (res.status === 401) {
       token = "";
+      view = null;
+      requestNo++;
+      $("dialog").close();
+      $("#content").replaceChildren();
       sessionStorage.removeItem("bloom.session");
       $("#desk").hidden = true;
       $("#login").hidden = false;
@@ -633,6 +637,7 @@ async function init() {
         sessionStorage.removeItem("bloom.session");
         location.reload();
       };
+    view = null;
     selectCompany(ws.companies[0]?.id);
     const target = new URLSearchParams(location.search).get("module");
     await navigate(
@@ -715,6 +720,7 @@ $("#refresh").hidden = offline;
 $("#refresh").onclick = async () => {
   try {
     ws = await api("workspace");
+    window.BloomTerminal?.register();
     if (!entity) selectCompany(ws.companies[0]?.id);
     await load();
   } catch (e) {

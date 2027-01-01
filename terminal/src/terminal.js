@@ -45,6 +45,27 @@ window.BloomTerminal = (() => {
   const saved = new Map();
   const dataset = (i) => (i.startsWith("saved-") ? i.slice(6) : i);
   const available = (i) => ws.modules[i]?.enabled;
+  function register() {
+    Object.assign(paths, glyphs);
+    for (const id of order) {
+      const spec = mods[id];
+      labels[id] = spec.name
+        .replace("AI Research", "AI research")
+        .replace("Excel/API Integration", "Excel & API");
+      titles[id] = spec.title;
+      ws.modules[id] = {
+        ...spec,
+        enabled:
+          id === "22"
+            ? Boolean(opts[22].source)
+            : spec.dependencies.every(available),
+      };
+      if (!ids.includes(id)) ids.push(id);
+    }
+    document.querySelectorAll("nav [data-id]").forEach((button) => {
+      button.disabled = !available(button.dataset.id);
+    });
+  }
   function setup(group) {
     revision++;
     saved.clear();
@@ -69,22 +90,7 @@ window.BloomTerminal = (() => {
     };
     baseline = null;
     ack = [];
-    Object.assign(paths, glyphs);
-    for (const id of order) {
-      const spec = mods[id];
-      labels[id] = spec.name
-        .replace("AI Research", "AI research")
-        .replace("Excel/API Integration", "Excel & API");
-      titles[id] = spec.title;
-      ws.modules[id] = {
-        ...spec,
-        enabled:
-          id === "22"
-            ? Boolean(opts[22].source)
-            : spec.dependencies.every(available),
-      };
-      if (!ids.includes(id)) ids.push(id);
-    }
+    register();
     for (const k of Object.keys(group)) delete group[k];
     Object.assign(group, {
       "01": "01 · Data services",
@@ -367,9 +373,9 @@ window.BloomTerminal = (() => {
       body =
         '<label>JSON array<textarea id="dataText" rows="13" spellcheck="false">' +
         esc(JSON.stringify(ref[key], null, 2)) +
-        '</textarea></label><a href="https://github.com/Samapth-003/bloom-infrastructure/blob/main/terminal/packages/' +
-        mods[mid].repository +
-        '/example.json" target="_blank" rel="noopener noreferrer">View example structure ↗</a>';
+        '</textarea></label><a href="' +
+        moduleUrl(mid, true) +
+        '" target="_blank" rel="noopener noreferrer">View example structure ↗</a>';
     modal(
       hold ? "Edit holdings" : "Edit " + key,
       '<form class="stack" id="editData">' +
@@ -673,14 +679,34 @@ window.BloomTerminal = (() => {
     }
     bind();
   }
+  function moduleUrl(id, example = false) {
+    const branch = window.BloomBranches[id];
+    if (branch)
+      return esc(
+        "https://github.com/Samapth-003/bloom-infrastructure/" +
+          (example ? "blob/" : "tree/") +
+          branch +
+          (example ? "/example.json" : ""),
+      );
+    const direct = window.BloomSources[id];
+    const fallback =
+      "https://github.com/Samapth-003/bloom-infrastructure/" +
+      (example ? "blob" : "tree") +
+      "/main/terminal/packages/" +
+      mods[id].repository;
+    return esc(
+      (direct || fallback) +
+        (example ? (direct ? "/blob/main/example.json" : "/example.json") : ""),
+    );
+  }
   function details(i) {
     const m = mods[i];
     modal(
       i + " · Bloom " + m.name,
       '<div class="stack"><p>' +
         esc(m.description) +
-        '</p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Samapth-003/bloom-infrastructure/tree/main/terminal/packages/' +
-        m.repository +
+        '</p><a target="_blank" rel="noopener noreferrer" href="' +
+        moduleUrl(i) +
         '">' +
         esc(m.repository) +
         ' ↗</a><p>Source modules</p><div class="flex">' +
@@ -750,6 +776,7 @@ window.BloomTerminal = (() => {
   setInterval(poll, 30000);
   return {
     setup,
+    register,
     load: collect,
     has: (i) => Object.hasOwn(mods, i),
     render,

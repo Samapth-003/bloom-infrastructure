@@ -57,16 +57,43 @@ def literal(file):
     ).replace("<", "\\u003c")
 
 
-def build():
+def build(local=()):
     snapshot = json.loads(read(SRC / "snapshot.json"))
-    assert snapshot["workspace"]["demo"] is True
-    assert all(view.get("demo") is True for view in snapshot.values())
-    bundle = ['"use strict";']
+    if not snapshot or not all(view.get("demo") is True for view in snapshot.values()):
+        raise ValueError("Every public view must be marked as fictional")
+    for mid, spec in registry.items():
+        name = spec["name"]
+        if not re.fullmatch("bloom-[a-z-]+", name) or (
+            "url" in spec and spec["url"] != "https://github.com/Samapth-003/" + name
+        ):
+            raise ValueError("Unexpected repository for " + mid)
+        if spec["phase"] >= 2 and spec["path"] != "packages/" + name:
+            raise ValueError("Unexpected package directory for " + mid)
+    branches = {i: v["branch"] for i, v in registry.items() if "branch" in v}
+    if any(branch != registry[i]["name"] for i, branch in branches.items()):
+        raise ValueError("Unexpected integration branch")
+    bundle = [
+        '"use strict";',
+        "window.BloomBranches=" + json.dumps(branches, sort_keys=True),
+    ]
     for mid, spec in registry.items():
         if spec["phase"] >= 2:
-            bundle.append(read(HERE / spec["path"] / "index.js"))
+            source = HERE / spec["path"]
+            if mid in local:
+                source = ROOT / spec["name"]
+                if not (source / "index.js").is_file():
+                    raise SystemExit(f"Missing sibling {source.name}")
+                subprocess.run(
+                    ["node", "--test", "index.test.js"], cwd=source, check=True
+                )
+            bundle.append(read(source / "index.js"))
     bundle.extend(
         [
+            "window.BloomSources="
+            + json.dumps(
+                {mid: spec["url"] for mid, spec in registry.items() if "url" in spec},
+                sort_keys=True,
+            ).replace("<", "\\u003c"),
             "window.BloomExamples=" + literal("demo-inputs.json"),
             "document.head.appendChild(document.createElement('style')).textContent="
             + json.dumps(read(SRC / "terminal.css")),
@@ -121,10 +148,23 @@ def main():
         action="store_true",
         help="Run all independent Node suites and the combined workflow",
     )
+    ap.add_argument(
+        "--local",
+        nargs="+",
+        default=[],
+        choices=[i for i, v in registry.items() if v["phase"] >= 2],
+        help="Test and install local sibling libraries without changing the public demo",
+    )
     args = ap.parse_args()
+    if args.local and (args.test or args.check):
+        ap.error("Use --test or --check on the pinned release separately")
     if args.checkout:
         checkout()
-    js, html = build()
+    js, html = build(args.local)
+    if args.local:
+        (STATIC / "terminal.js").write_text(js, encoding="utf-8")
+        print("Installed local modules", ", ".join(args.local))
+        return
     page = HERE.parent / "docs/index.html"
     if args.check:
         if read(page) != html:

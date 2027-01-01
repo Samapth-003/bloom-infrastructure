@@ -37,7 +37,8 @@
     "dependencies": [
       "01"
     ],
-    "path": "packages/bloom-technical-analysis"
+    "path": "packages/bloom-technical-analysis",
+    "url": "https://github.com/Samapth-003/bloom-technical-analysis"
   },
   "05": {
     "name": "bloom-stock-screening",
@@ -48,7 +49,8 @@
       "01",
       "03"
     ],
-    "path": "packages/bloom-stock-screening"
+    "path": "packages/bloom-stock-screening",
+    "url": "https://github.com/Samapth-003/bloom-stock-screening"
   },
   "06": {
     "name": "bloom-company-valuation",
@@ -59,7 +61,8 @@
       "01",
       "03"
     ],
-    "path": "packages/bloom-company-valuation"
+    "path": "packages/bloom-company-valuation",
+    "url": "https://github.com/Samapth-003/bloom-company-valuation"
   },
   "07": {
     "name": "bloom-portfolio-management",
@@ -69,7 +72,8 @@
     "dependencies": [
       "01"
     ],
-    "path": "packages/bloom-portfolio-management"
+    "path": "packages/bloom-portfolio-management",
+    "url": "https://github.com/Samapth-003/bloom-portfolio-management"
   },
   "08": {
     "name": "bloom-risk-management",
@@ -80,7 +84,8 @@
       "01",
       "07"
     ],
-    "path": "packages/bloom-risk-management"
+    "path": "packages/bloom-risk-management",
+    "url": "https://github.com/Samapth-003/bloom-risk-management"
   },
   "09": {
     "name": "bloom-economic-analysis",
@@ -115,7 +120,8 @@
       "01",
       "09"
     ],
-    "path": "packages/bloom-bond-analysis"
+    "path": "packages/bloom-bond-analysis",
+    "url": "https://github.com/Samapth-003/bloom-bond-analysis"
   },
   "13": {
     "name": "bloom-derivatives-analysis",
@@ -125,7 +131,8 @@
     "dependencies": [
       "01"
     ],
-    "path": "packages/bloom-derivatives-analysis"
+    "path": "packages/bloom-derivatives-analysis",
+    "url": "https://github.com/Samapth-003/bloom-derivatives-analysis"
   },
   "14": {
     "name": "bloom-currency-monitoring",
@@ -135,7 +142,8 @@
     "dependencies": [
       "01"
     ],
-    "path": "packages/bloom-currency-monitoring"
+    "path": "packages/bloom-currency-monitoring",
+    "url": "https://github.com/Samapth-003/bloom-currency-monitoring"
   },
   "15": {
     "name": "bloom-commodity-monitoring",
@@ -145,7 +153,8 @@
     "dependencies": [
       "01"
     ],
-    "path": "packages/bloom-commodity-monitoring"
+    "path": "packages/bloom-commodity-monitoring",
+    "url": "https://github.com/Samapth-003/bloom-commodity-monitoring"
   },
   "16": {
     "name": "bloom-supply-chain-analysis",
@@ -171,7 +180,8 @@
     "dependencies": [
       "02"
     ],
-    "path": "packages/bloom-news-analytics"
+    "path": "packages/bloom-news-analytics",
+    "url": "https://github.com/Samapth-003/bloom-news-analytics"
   },
   "19": {
     "name": "bloom-financial-communication",
@@ -190,7 +200,8 @@
       "02",
       "17"
     ],
-    "path": "packages/bloom-automated-alerts"
+    "path": "packages/bloom-automated-alerts",
+    "branch": "bloom-automated-alerts"
   },
   "22": {
     "name": "bloom-excel-api-integration",
@@ -198,7 +209,8 @@
     "commit": "51f9850c2f447534578ebd05fa23a533d747b7e8",
     "tree": "af824ec462d4dad206df45f031b9f62036910e2c",
     "dependencies": [],
-    "path": "packages/bloom-excel-api-integration"
+    "path": "packages/bloom-excel-api-integration",
+    "branch": "bloom-excel-api-integration"
   },
   "23": {
     "name": "bloom-ai-research",
@@ -211,6 +223,7 @@
       "11",
       "17"
     ],
-    "path": "packages/bloom-ai-research"
+    "path": "packages/bloom-ai-research",
+    "branch": "bloom-ai-research"
   }
 }
