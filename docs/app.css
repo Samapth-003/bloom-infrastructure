@@ -60,3 +60,4 @@
 .sign { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px; } .sign form { width: min(100%, 400px); padding: 28px; }
 .compare { display: grid; gap: 14px; } .stacked { display: flex; gap: 2px; height: 20px; } .stacked span { border-radius: 3px; min-width: 2px; } .key { display: grid; gap: 8px; margin: 0; } .key div { display: grid; grid-template-columns: 12px 1fr auto auto; gap: 10px; align-items: center; } .key i { width: 12px; height: 12px; border-radius: 3px; } .key dt, .key dd { margin: 0; }
 dialog { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 24px; width: min(92vw, 440px); box-shadow: var(--shadow); } dialog::backdrop { background: rgb(12 13 36 / .55); }
+.view > div:empty { display: none; }

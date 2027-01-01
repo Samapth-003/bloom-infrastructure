@@ -78,3 +78,17 @@ test("only public files are served", async (t) => {
   for (const p of ["/package.json", "/.data/x.json", "/src/..%2f.data/x.json", "/src/%2e%2e/.data/x.json", "/src/", "/src/%00.js", "/src/none.js"]) is(await raw(p), 404, p);
   is(await raw("/%"), 422);
 });
+test("following pages from where the last one ended gives every record once, in order", async (t) => {
+  const keys = ["TRIVA", "NAVRA", "VEDIN", "KOSHI", "ARVEX"], rows = [];
+  for (let d = 1; d <= 6; d++) for (const k of keys) for (const u of ["day", "tick"]) rows.push(rec(u, d + 1, { uid: `${u}-${d}`, instrument: "SAMPLE:" + k, at: `2026-12-0${d}T10:00:00Z` }));
+  const { call } = await start(t, { sample: rows }), id = (r) => `${r.instrument} ${r.uid}`, whole = (await call("/v2/view?limit=5000")).json;
+  is(whole.total, 60); is(whole.next, undefined);
+  for (const limit of [1, 7, 30, 59, 60]) {
+    let page = (await call(`/v2/view?limit=${limit}`)).json, got = [...page.records], rounds = 0;
+    while (page.next) { page = (await call(`/v2/view?limit=${limit}&after=${page.next}`)).json; got.push(...page.records); if (++rounds > 70) throw new Error("endless"); }
+    is(page.more, false); assert.deepEqual(got.map(id), whole.records.map(id));
+  }
+  const one = (await call("/v2/view?limit=5&instrument=SAMPLE%3ATRIVA")).json; is(one.total, 12);
+  is((await call(`/v2/view?limit=20000&instrument=SAMPLE%3ATRIVA&after=${one.next}`)).json.records.length, 7);
+  is((await call("/v2/view?limit=20000")).status, 422); is((await call("/v2/view?after=nonsense")).status, 422);
+});

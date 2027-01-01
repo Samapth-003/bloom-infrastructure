@@ -71,12 +71,12 @@ export function createGateway({ store, setupCode = null, secure = false, proxy =
     if (!CATALOG.some((c) => c.id === id)) throw new BloomError("NOT_FOUND", "There is no such function");
     throw new BloomError("UNAVAILABLE", `${CATALOG.find((c) => c.id === id).title} is not connected`, { reason: "not-connected" });
   };
-  const call = async (f, path, { body, signal, raw = false, wait = timeout, auth = true } = {}) => {
+  const call = async (f, path, { body, signal, raw = false, wait = timeout, auth = true, plain = false } = {}) => {
     let res;
     try {
       res = await fetcher(f.url + path, {
         method: body === undefined ? "GET" : "POST", redirect: "error",
-        headers: { ...(auth && { Authorization: `Bearer ${f.key}` }), ...(body !== undefined && { "Content-Type": "application/json" }) },
+        headers: { ...(auth && { Authorization: `Bearer ${f.key}` }), ...(body !== undefined && { "Content-Type": "application/json" }), ...(plain && { "Accept-Encoding": "identity" }) },
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: signal ?? AbortSignal.timeout(wait),
       });
@@ -132,7 +132,7 @@ export function createGateway({ store, setupCode = null, secure = false, proxy =
     const out = new URLSearchParams();
     for (const k of [...query.keys()].sort()) {
       const v = query.get(k);
-      if (!["instrument", "country", "limit", "offset", "from", "to"].includes(k)) throw new BloomError("INVALID_INPUT", `Unknown filter ${k}`);
+      if (!["instrument", "country", "limit", "offset", "after", "from", "to"].includes(k)) throw new BloomError("INVALID_INPUT", `Unknown filter ${k}`);
       if (k === "instrument" && !isInstrument(v)) throw new BloomError("INVALID_INPUT", "Use an instrument such as NSE:INFY", { field: k });
       if (k === "from" || k === "to") parseTime(v);
       out.set(k, v);
@@ -142,6 +142,12 @@ export function createGateway({ store, setupCode = null, secure = false, proxy =
   const view = async ({ params: { id }, query }) => {
     const f = target(id), q = viewQuery(f, query);
     if (f.manifest.kind !== "data") throw new BloomError("INVALID_INPUT", "This function analyses data. Use run");
+    if (query.has("after")) {
+      // Later pages of a long list go straight through, so a whole market loads in seconds.
+      const up = await call(f, `/v2/view?${q}`, { raw: true, wait: 20000, plain: true });
+      if (!up.ok) return call(f, `/v2/view?${q}`);
+      return reply(Buffer.from(await up.arrayBuffer()), { headers: { "Content-Type": "application/json; charset=utf-8" } });
+    }
     // Only whole, current pages are worth keeping. Messages never are: an old copy could mislead a discussion.
     const keep = id !== MESSAGES && !query.has("offset") && !query.has("from") && !query.has("to");
     try {
@@ -182,6 +188,49 @@ export function createGateway({ store, setupCode = null, secure = false, proxy =
     res.writeHead(200, { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no", "X-Content-Type-Options": "nosniff" });
     if (req.method === "HEAD") { res.end(); return HANDLED; }
     Readable.fromWeb(up.body).on("error", () => res.end()).pipe(res);
+    return HANDLED;
+  };
+  /** One live connection for several functions. Each change names its function. A function that stops is tried again. */
+  const streams = async ({ req, res, query }) => {
+    const ids = [...new Set((query.get("ids") ?? "").split(","))];
+    if ([...query.keys()].some((k) => k !== "ids") || !ids.length || ids.length > 30 || ids.some((id) => !/^\d{2}$/.test(id))) throw new BloomError("INVALID_INPUT", "List functions such as ids=01,02", { field: "ids" });
+    ids.forEach(target);
+    const stop = new AbortController();
+    res.on("close", () => stop.abort());
+    res.writeHead(200, { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no", "X-Content-Type-Options": "nosniff" });
+    res.write("retry: 3000\n\n");
+    if (req.method === "HEAD") { res.end(); return HANDLED; }
+    const beat = setInterval(() => res.write(": keep\n\n"), 25000);
+    beat.unref();
+    stop.signal.addEventListener("abort", () => clearInterval(beat));
+    const say = (id, detail) => { if (!stop.signal.aborted) res.write(`event: change\ndata: ${JSON.stringify({ ...detail, id })}\n\n`); };
+    const follow = async (id) => {
+      for (let wait = 1000, again = false; !stop.signal.aborted; wait = Math.min(wait * 2, 30000), again = true) {
+        try {
+          const up = await call(target(id), "/v2/stream", { raw: true, signal: stop.signal });
+          if (!up.ok || !/^text\/event-stream/.test(up.headers.get("content-type") ?? "")) { await up.body?.cancel(); throw new BloomError("UPSTREAM_INVALID", "Live updates are not available"); }
+          if (again) say(id, {});
+          wait = 1000;
+          let text = "";
+          for await (const part of up.body.pipeThrough(new TextDecoderStream())) {
+            const blocks = (text + part).split("\n\n");
+            text = blocks.pop();
+            for (const block of blocks) {
+              if (!/^event: change$/m.test(block)) continue;
+              let detail = {};
+              try { detail = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] ?? "{}"); } catch { /* still a change */ }
+              say(id, isObject(detail) ? detail : {});
+            }
+          }
+        } catch { /* tried again below */ }
+        await new Promise((done) => {
+          const timer = setTimeout(finish, wait);
+          function finish() { clearTimeout(timer); stop.signal.removeEventListener("abort", finish); done(); }
+          stop.signal.addEventListener("abort", finish);
+        });
+      }
+    };
+    ids.forEach((id) => void follow(id));
     return HANDLED;
   };
   /** A function's own page. It runs with an opaque origin, so it can never use the person's session. */
@@ -310,6 +359,7 @@ export function createGateway({ store, setupCode = null, secure = false, proxy =
       await write(MESSAGES, [record], ctx.user);
       return record;
     })],
+    ["GET", "/api/v2/stream", as("reader", streams)],
     ["GET", "/api/v2/:id/schema", as("reader", ({ params: { id } }) => call(target(id), "/v2/schema"))],
     ["GET", "/api/v2/:id/view", as("reader", view)],
     ["GET", "/api/v2/:id/stream", as("reader", stream)],

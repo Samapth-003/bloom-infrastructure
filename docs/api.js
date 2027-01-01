@@ -21,17 +21,35 @@ const remote = {
   static: false,
   get: (path) => request(path),
   post: (path, body = {}) => request(path, body),
-  /** One connection per function, closed while the tab is hidden so other tabs keep working. */
+  /**
+   * Calls back after each change in a function, with { changed, subjects } when that is known.
+   * Everything on screen shares one connection, because a browser allows only about six to one address.
+   * It closes while the tab is hidden, so other tabs keep working.
+   */
   stream(id, callback) {
-    let source = null;
-    const open = () => { source ??= new EventSource(`api/v2/${id}/stream`); source.onmessage = null; source.addEventListener("change", callback); };
-    const sync = () => { if (document.hidden) { source?.close(); source = null; } else if (!source) { open(); } };
-    const seen = () => { sync(); if (!document.hidden) callback(); };
-    sync();
-    document.addEventListener("visibilitychange", seen);
-    return () => { document.removeEventListener("visibilitychange", seen); source?.close(); source = null; };
+    (listeners.get(id) ?? listeners.set(id, new Set()).get(id)).add(callback);
+    retune();
+    return () => { const set = listeners.get(id); set?.delete(callback); if (!set?.size) listeners.delete(id); retune(); };
   },
 };
+const listeners = new Map();
+let source = null, tuned = "", planned = null, missed = false;
+const tell = (id, detail) => { for (const f of [...listeners.get(id) ?? []]) f(detail); };
+function tune() {
+  planned = null;
+  const wanted = document.hidden ? "" : [...listeners.keys()].sort().join(",");
+  if (wanted === tuned) return;
+  source?.close(); source = null; tuned = wanted;
+  if (!wanted) return;
+  source = new EventSource(`api/v2/stream?ids=${wanted}`);
+  source.addEventListener("change", (e) => { let d = {}; try { d = JSON.parse(e.data); } catch { /* treated as unknown */ } tell(d.id, d); });
+  source.addEventListener("error", () => { missed = true; });
+  // Changes made while the connection was down were not heard.
+  source.addEventListener("open", () => { if (missed) { missed = false; for (const id of [...listeners.keys()]) tell(id, {}); } });
+}
+/** Screens add and remove several functions at once, so the connection changes once, just after. */
+const retune = () => { planned ??= setTimeout(tune, 0); };
+if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.hidden) missed = true; retune(); });
 export async function connect() {
   const load = async (path) => (await fetch(path)).json();
   let hello = null, answered = false;

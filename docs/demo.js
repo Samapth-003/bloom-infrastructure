@@ -76,6 +76,14 @@ export async function createDemo(load) {
         instruments: instruments.map((i) => ({ isin: null, sector: null, listings: [i.key], aliases: [], sample: true, ...i })),
         functions: catalog.map((c) => ({ ...c, page: null, state: data[c.id] ? "online" : "not-connected" })),
       };
+      if (url.pathname === "/pages") {
+        // Each function is published beside this page under its repository's name. Only the ones that answer are offered.
+        const found = await Promise.all(catalog.map(async (c) => {
+          const page = new URL(`../${c.repository}/`, document.baseURI).href;
+          try { const r = await fetch(`${page}bloom.json`, { signal: AbortSignal.timeout(6000) }); return r.ok && (await r.json()).id === c.id ? [c.id, page] : null; } catch { return null; }
+        }));
+        return Object.fromEntries(found.filter(Boolean));
+      }
       if (what === "view" && data[id]) {
         const key = url.searchParams.get("instrument"), limit = Number(url.searchParams.get("limit") ?? 2000);
         const rows = data[id].filter((r) => !key || r.instrument === key);

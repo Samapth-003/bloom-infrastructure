@@ -2,11 +2,11 @@
   {"id":"01","title":"Market data","phase":1,"kind":"data","repository":"bloom-real-time-market-data","description":"Prices and volume for shares and indices, with the source and age of each price."},
   {"id":"02","title":"News","phase":1,"kind":"data","repository":"bloom-financial-news","description":"Company and market news with publication times."},
   {"id":"03","title":"Company results","phase":1,"kind":"data","repository":"bloom-fundamental-analysis","description":"Quarterly results by Indian financial quarter, with basic ratios."},
-  {"id":"04","title":"Technical analysis","phase":2,"kind":"analysis","repository":"bloom-technical-analysis","description":"Price history with moving averages and ranges."},
+  {"id":"04","title":"Technical analysis","phase":2,"kind":"analysis","repository":"bloom-technical-analysis","description":"Price history with moving averages and ranges.","scope":{"01":"company"}},
   {"id":"05","title":"Stock screener","phase":2,"kind":"analysis","repository":"bloom-stock-screening","description":"Filter companies by sector, size and reported figures."},
-  {"id":"06","title":"Company valuation","phase":2,"kind":"analysis","repository":"bloom-company-valuation","description":"Price compared with reported earnings and equity."},
-  {"id":"07","title":"Portfolio","phase":2,"kind":"analysis","repository":"bloom-portfolio-management","description":"Value your holdings and compare them with what you paid."},
-  {"id":"08","title":"Risk","phase":2,"kind":"analysis","repository":"bloom-risk-management","description":"Past falls, daily variation and concentration of a set of holdings."},
+  {"id":"06","title":"Company valuation","phase":2,"kind":"analysis","repository":"bloom-company-valuation","description":"Price compared with reported earnings and equity.","scope":{"01":"company"}},
+  {"id":"07","title":"Portfolio","phase":2,"kind":"analysis","repository":"bloom-portfolio-management","description":"Value your holdings and compare them with what you paid.","scope":{"01":"holdings"}},
+  {"id":"08","title":"Risk","phase":2,"kind":"analysis","repository":"bloom-risk-management","description":"Past falls, daily variation and concentration of a set of holdings.","scope":{"01":"holdings"}},
   {"id":"09","title":"Economy","phase":1,"kind":"data","repository":"bloom-economic-analysis","description":"Inflation, growth, rates and other official indicators."},
   {"id":"10","title":"Ownership","phase":1,"kind":"data","repository":"bloom-institutional-ownership","description":"Promoter, foreign, domestic institution and public shareholding."},
   {"id":"11","title":"Research library","phase":1,"kind":"data","repository":"bloom-analyst-research","description":"Research summaries with author, source and topic."},
@@ -19,6 +19,6 @@
   {"id":"18","title":"News analytics","phase":2,"kind":"analysis","repository":"bloom-news-analytics","description":"Topics, sources and tone across the news."},
   {"id":"19","title":"Team messages","phase":1,"kind":"data","repository":"bloom-financial-communication","description":"A discussion room for each company."},
   {"id":"21","title":"Alerts","phase":3,"kind":"analysis","repository":"bloom-automated-alerts","description":"Know when news or an event matches your watchlist."},
-  {"id":"22","title":"Excel and API","phase":3,"kind":"analysis","repository":"bloom-excel-api-integration","description":"Take any Bloom data into Excel, CSV or your own code."},
+  {"id":"22","title":"Excel and API","phase":3,"kind":"analysis","repository":"bloom-excel-api-integration","description":"Take any Bloom data into Excel, CSV or your own code.","scope":{"most":100000}},
   {"id":"23","title":"Research search","phase":3,"kind":"analysis","repository":"bloom-ai-research","description":"Search news, results, research and events, with sources."}
 ]

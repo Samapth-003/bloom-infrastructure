@@ -149,3 +149,20 @@ test("a function page is isolated", async (t) => {
   const p = await call("/f/01/index.html"); is(p.status, 200); assert.match(p.headers.get("content-security-policy"), /sandbox allow-scripts/); assert.ok(!/allow-same-origin/.test(p.headers.get("content-security-policy")));
   is((await call("/f/01/src/x.js")).status, 200); for (const x of ["/f/01/v2/view", "/f/01/healthz", "/f/01/..%2f..%2fx.js", "/f/04/index.html"]) assert.ok((await call(x)).status >= 404, x);
 });
+test("one live connection carries several functions and survives a restart", async (t) => {
+  const { call, url, token, service, g } = await world(t);
+  const one = await service(manifest("01"), quotes), two = await service(manifest("03"), quotes);
+  await g.connect({ url: one.url, key: KEY }); await g.connect({ url: two.url, key: KEY });
+  const auth = { authorization: `Bearer ${token.editor}` };
+  is((await fetch(url + "/api/v2/stream?ids=01")).status, 401);
+  is((await call("/api/v2/stream?ids=zz", { token: token.reader })).status, 422); is((await call("/api/v2/stream?ids=05", { token: token.reader })).status, 503);
+  const stop = new AbortController(), res = await fetch(url + "/api/v2/stream?ids=01,03", { headers: auth, signal: stop.signal }), reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "";
+  const until = async (re) => { while (!re.test(text)) { const { value, done } = await reader.read(); if (done) throw new Error("ended"); text += value; } };
+  await new Promise((r) => setTimeout(r, 200));
+  for (const id of ["01", "03"]) is((await call(`/api/v2/${id}/ingest`, { token: token.editor, body: [rec("a" + id, { price: 5 })] })).json.changed, 1);
+  await until(/"id":"01"/); await until(/"id":"03"/); assert.match(text, /"subjects":\["SAMPLE:TRIVA"\]/);
+  await one.stop(); text = "";
+  is((await call("/api/v2/03/ingest", { token: token.editor, body: [rec("b", { price: 6 })] })).json.changed, 1); await until(/"id":"03"/);
+  stop.abort();
+});

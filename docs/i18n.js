@@ -21,7 +21,7 @@ const hi = {
   "Exchange holidays": "एक्सचेंज की छुट्टियाँ", "Trading hours": "कारोबार का समय", Date: "तारीख", Day: "दिन", Holiday: "छुट्टी", Session: "सत्र", Time: "समय",
   "Republic Day": "गणतंत्र दिवस", "Id-Ul-Fitr": "ईद-उल-फ़ित्र", Holi: "होली", "Good Friday": "गुड फ़्राइडे", "Dr. Baba Saheb Ambedkar Jayanti": "डॉ. बाबासाहेब आंबेडकर जयंती", "Shri Ram Navami": "श्री राम नवमी", "Shri Mahavir Jayanti": "श्री महावीर जयंती", "Bakri Id": "बकरीद", Muharram: "मुहर्रम", "Diwali Laxmi Pujan": "दिवाली लक्ष्मी पूजन", "Muhurat trading": "मुहूर्त कारोबार",
   "Market data": "बाज़ार भाव", "Company results": "कंपनी नतीजे", "Technical analysis": "तकनीकी विश्लेषण", "Stock screener": "शेयर स्क्रीनर", "Company valuation": "कंपनी मूल्यांकन", Portfolio: "पोर्टफ़ोलियो", Risk: "जोखिम", Economy: "अर्थव्यवस्था", Ownership: "स्वामित्व", "Research library": "शोध संग्रह", Bonds: "बॉन्ड", Derivatives: "डेरिवेटिव", Currencies: "मुद्राएँ", Commodities: "कमोडिटी", "Corporate events": "कॉर्पोरेट कार्यक्रम", "News analytics": "समाचार विश्लेषण", "Team messages": "टीम संदेश", Alerts: "अलर्ट", "Excel and API": "Excel और API", "Research search": "शोध खोज",
-  "Available now": "अभी उपलब्ध", "All functions": "सभी सुविधाएँ", "View on GitHub": "GitHub पर देखें", Back: "वापस",
+  "Available now": "अभी उपलब्ध", "Not online yet": "अभी ऑनलाइन नहीं", "Opens in a new tab": "नए टैब में खुलता है", "All functions": "सभी सुविधाएँ", "View on GitHub": "GitHub पर देखें", Back: "वापस",
 };
 export const LANGS = { en: "English", hi: "हिन्दी" };
 let lang = LANGS[storage.get("lang")] ? storage.get("lang") : "en";

@@ -1,6 +1,6 @@
 // Keeps the app shell available without a connection. Never stores data, sign-in or function pages.
-const CACHE = "bloom-shell-2.0.0";
-const SHELL = ["./", "app.css", "app.js", "api.js", "demo.js", "i18n.js", "market.js", "manage.js", "catalog.json", "icon.svg", "manifest.webmanifest",
+const CACHE = "bloom-shell-2.1.0";
+const SHELL = ["./", "app.css", "app.js", "api.js", "demo.js", "i18n.js", "market.js", "feed.js", "frame.js", "manage.js", "catalog.json", "icon.svg", "manifest.webmanifest",
   "shared/bloom-core.js", "shared/bloom-ui.js", "shared/bloom-ui.css", "shared/sample-instruments.json"];
 const scope = new URL("./", self.location).pathname;
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
