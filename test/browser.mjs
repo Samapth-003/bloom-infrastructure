@@ -1,4 +1,4 @@
-/** Opens the real dashboard in Chromium at phone, tablet and desktop sizes. Needs the playwright package. */
+/** Opens the real dashboard in Chromium, or in Safari's engine with ENGINE=webkit, at phone, tablet and desktop sizes. Needs the playwright package. */
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdtempSync, mkdirSync, cpSync, writeFileSync, rmSync, readFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { defineRecord, f } from "../docs/shared/bloom-core.js";
 import { build } from "../docs/demo.js";
 
 const from = process.env.PLAYWRIGHT_ROOT ? process.env.PLAYWRIGHT_ROOT + "/" : import.meta.url;
-const { chromium } = createRequire(from)("playwright");
+const engine = createRequire(from)("playwright")[process.env.ENGINE ?? "chromium"];
 const DOCS = join(import.meta.dirname, "..", "docs"), KEY = "k".repeat(40), PW = "browser-test-1", OUT = process.env.SHOTS;
 const closers = [], data = build();
 const any = { text: f.text(5000), number: f.number(), instrument: f.instrument() };
@@ -38,7 +38,7 @@ let parentSeen = "blocked"; try { parentSeen = parent.document.title; } catch {}
 connectFrame(({ input, context }) => { p.textContent = [input.quotes?.length, input.companies.length, context.instrument, context.missing.join(), parentSeen, visits].join("|"); });`);
 await gateway.connect({ key: KEY, url: await functionService("04", { title: "Technical analysis", kind: "analysis", page: "index.html", inputs: [{ name: "quotes", from: "01" }, { name: "companies", from: "00" }, { name: "statements", from: "03" }] }, { run: () => ({ summary: {}, records: [] }) }, { root }) });
 const site = createApp([["GET", "/*", staticFiles(DOCS, () => true)]]), hosted = `http://127.0.0.1:${await listen(site, 0)}/`;
-const browser = await chromium.launch();
+const browser = await engine.launch();
 closers.push(() => browser.close(), () => { site.closeAllConnections(); site.close(); gateway.server.closeAllConnections(); gateway.server.close(); store.close(); rmSync(root, { recursive: true }); });
 
 const faults = [];
@@ -111,6 +111,14 @@ try {
   assert.ok(await page.evaluate(() => Object.keys(localStorage).includes("bloom.kept/sample/sam/04/visits")));
   assert.deepEqual(await page.evaluate(async () => { const { shelf } = await import("./frame.js"); return [shelf("sample", "rita", "04").all(), shelf("live", "sam", "04").all(), shelf("sample", "sam", "04").put("../x", "1")]; }), [{}, {}, false]);
   console.log("ok  messages and drafts, function page runs isolated with its data and keeps what it saves for one person");
+
+  // A browser allows about six connections to one address, so open tabs must share
+  const tabs = []; for (let i = 0; i < 8; i++) { const tab = await context.newPage(); tabs.push(tab); await tab.goto(base + "#/company/SAMPLE%3ATRIVA"); await tab.locator(".price").waitFor({ timeout: 15000 }); }
+  const change = (uid, at, price) => fetch(base + "api/v2/01/ingest", { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify([{ uid, instrument: "SAMPLE:TRIVA", at, source: { name: "T" }, quality: "sample", price }]) });
+  await page.waitForTimeout(500); await change("tabs", "2026-12-31T15:36:00+05:30", 7777); await tabs[7].locator(".price", { hasText: "7,777" }).waitFor();
+  await page.goto("about:blank"); await tabs[7].waitForTimeout(800); await change("tabs2", "2026-12-31T15:37:00+05:30", 6666); await tabs[7].locator(".price", { hasText: "6,666" }).waitFor();
+  for (const tab of tabs) await tab.close();
+  console.log("ok  nine tabs share one connection, also after the first one leaves");
 
   await page.setViewportSize({ width: 360, height: 740 }); await page.goto(base + "#/manage"); await settle(page); await layout(page, "manage phone");
   await page.goto(base + "#/settings"); await page.getByLabel("Language").selectOption("hi"); await page.getByRole("heading", { name: "सेटिंग" }).waitFor(); await page.getByLabel("रूप").selectOption("dark"); await page.reload(); await settle(page);
