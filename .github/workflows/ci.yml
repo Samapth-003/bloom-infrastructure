@@ -22,6 +22,10 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -31,5 +35,7 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save --no-package-lock playwright@1.63.0
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm run test:browser
+        env:
+          ENGINE: ${{ matrix.engine }}

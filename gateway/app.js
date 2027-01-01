@@ -234,6 +234,11 @@ export function createGateway({ store, setupCode = null, secure = false, proxy =
     return HANDLED;
   };
   /** A function's own page. It runs with an opaque origin, so it can never use the person's session. */
+  /** A sandboxed page has no origin, so Safari matches 'self' with nothing and blocks the page's own scripts. Its address is named instead. */
+  const pageRules = (req) => {
+    const host = String(req.headers.host ?? "");
+    return /^(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:]+\])(?::\d{1,5})?$/.test(host) ? PAGE_CSP.replaceAll("'self'", `'self' http://${host} https://${host}`) : PAGE_CSP;
+  };
   const page = async ({ req, params: { id, rest } }) => {
     const f = target(id), name = rest || f.manifest.page || "index.html";
     if (!/^(?:(?:src|shared)\/)?(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.(html|js|css|json|svg|png|webmanifest)$/.test(name)) throw new BloomError("NOT_FOUND", "There is nothing at this address");
@@ -242,7 +247,7 @@ export function createGateway({ store, setupCode = null, secure = false, proxy =
     const data = Buffer.from(await up.arrayBuffer()), type = up.headers.get("content-type") ?? "";
     return reply(data, { headers: {
       "Content-Type": type, "Access-Control-Allow-Origin": "*", "Cache-Control": "no-cache",
-      "Content-Security-Policy": `${PAGE_CSP}; sandbox allow-scripts allow-downloads allow-forms allow-modals`,
+      "Content-Security-Policy": `${pageRules(req)}; sandbox allow-scripts allow-downloads allow-forms allow-modals`,
     } });
   };
 

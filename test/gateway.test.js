@@ -147,6 +147,8 @@ test("a function page is isolated", async (t) => {
   const { call, token, service } = await world(t);
   const s = await service(manifest("01", { page: "index.html" }), quotes, { root }); await call("/api/v2/functions", { token: token.admin, body: { url: s.url, key: KEY } });
   const p = await call("/f/01/index.html"); is(p.status, 200); assert.match(p.headers.get("content-security-policy"), /sandbox allow-scripts/); assert.ok(!/allow-same-origin/.test(p.headers.get("content-security-policy")));
+  // Safari matches 'self' with nothing in a sandboxed page, so its own address must be named
+  assert.match(p.headers.get("content-security-policy"), /script-src 'self' http:\/\/127\.0\.0\.1:\d+ https/);
   is((await call("/f/01/src/x.js")).status, 200); for (const x of ["/f/01/v2/view", "/f/01/healthz", "/f/01/..%2f..%2fx.js", "/f/04/index.html"]) assert.ok((await call(x)).status >= 404, x);
 });
 test("one live connection carries several functions and survives a restart", async (t) => {
