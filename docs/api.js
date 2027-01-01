@@ -35,21 +35,57 @@ const remote = {
 const listeners = new Map();
 let source = null, tuned = "", planned = null, missed = false;
 const tell = (id, detail) => { for (const f of [...listeners.get(id) ?? []]) f(detail); };
+const tellAll = () => { for (const id of [...listeners.keys()]) tell(id, {}); };
+
+/*
+ * Several open tabs share one connection too: one visible tab holds it and passes on what it hears.
+ * The browser hands the job to another tab when that one is hidden or closed.
+ */
+const browser = typeof document !== "undefined";
+const room = browser && navigator.locks && typeof BroadcastChannel === "function" ? new BroadcastChannel("bloom-live") : null;
+const me = browser ? Math.random().toString(36).slice(2) : "", others = new Map();
+let asking = null, letGo = null, said = "";
+const own = () => (document.hidden ? [] : [...listeners.keys()].sort());
+const say = (again) => { const ids = own(), now = ids.join(); if (again || now !== said) { said = now; room.postMessage({ from: me, ids }); } };
+function lead() {
+  if (own().length && !asking) {
+    asking = new AbortController();
+    const mine = asking;
+    navigator.locks.request("bloom-live", { signal: mine.signal }, () => new Promise((done) => {
+      if (mine.signal.aborted) { done(); return; }
+      // Changes between two holders were not heard by anyone.
+      letGo = () => { letGo = null; done(); }; others.clear(); missed = true;
+      room.postMessage({ from: me, who: true }); retune();
+    })).catch((e) => { if (e.name !== "AbortError") console.error(e); });
+  } else if (!own().length && asking) { asking.abort(); asking = null; letGo?.(); }
+}
+if (room) {
+  room.addEventListener("message", ({ data: m }) => {
+    if (m.ids) { if (m.ids.length) others.set(m.from, m.ids); else others.delete(m.from); if (letGo) retune(); }
+    else if (m.who) say(true);
+    else if (m.change) tell(m.change.id, m.change);
+    else if (m.all) tellAll();
+  });
+  addEventListener("pagehide", () => room.postMessage({ from: me, ids: [] }));
+  // A page kept by the Back button must say again what it shows.
+  addEventListener("pageshow", (e) => { if (e.persisted) { said = ""; missed = true; retune(); } });
+}
 function tune() {
   planned = null;
-  const wanted = document.hidden ? "" : [...listeners.keys()].sort().join(",");
+  if (room) { say(); lead(); }
+  const wanted = room ? (letGo ? [...new Set([...own(), ...[...others.values()].flat()])].sort().join(",") : "") : own().join(",");
   if (wanted === tuned) return;
   source?.close(); source = null; tuned = wanted;
   if (!wanted) return;
   source = new EventSource(`api/v2/stream?ids=${wanted}`);
-  source.addEventListener("change", (e) => { let d = {}; try { d = JSON.parse(e.data); } catch { /* treated as unknown */ } tell(d.id, d); });
+  source.addEventListener("change", (e) => { let d = {}; try { d = JSON.parse(e.data); } catch { /* treated as unknown */ } tell(d.id, d); if (d.id) room?.postMessage({ change: d }); });
   source.addEventListener("error", () => { missed = true; });
   // Changes made while the connection was down were not heard.
-  source.addEventListener("open", () => { if (missed) { missed = false; for (const id of [...listeners.keys()]) tell(id, {}); } });
+  source.addEventListener("open", () => { if (missed) { missed = false; tellAll(); room?.postMessage({ all: true }); } });
 }
 /** Screens add and remove several functions at once, so the connection changes once, just after. */
 const retune = () => { planned ??= setTimeout(tune, 0); };
-if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.hidden) missed = true; retune(); });
+if (browser) document.addEventListener("visibilitychange", () => { if (document.hidden) missed = true; retune(); });
 export async function connect() {
   const load = async (path) => (await fetch(path)).json();
   let hello = null, answered = false;
