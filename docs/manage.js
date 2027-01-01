@@ -81,7 +81,7 @@ export async function manageScreen({ state, refreshWorkspace, when }) {
       try { changed += (await api.post(`/${v.id}/ingest`, rows.slice(i, i + 2000))).changed; } catch (e) { throw i ? new BloomError(e.code, `The first ${i.toLocaleString("en-IN")} records were saved. After that: ${errorText(e)}`) : e; }
     }
     el.reset(); toast(`${changed.toLocaleString("en-IN")} records added or updated.`);
-  }) : h("p", { class: "muted" }, "Connect a data function first."), h("p", { class: "small muted" }, "Use data you have the right to use. Each function's own page shows its format and can also read CSV."));
+  }) : h("p", { class: "muted" }, "Connect a data function first."), h("p", { class: "small muted" }, "To add a CSV, such as the daily price file from NSE or BSE, open the function and use Your data: ", stores.map((f, i) => [i ? ", " : "", h("a", { href: `#/f/${f.id}` }, f.title)]), ". Use data you have the right to use."));
   if (!admin) return [h("h1", {}, "Manage"), h("div", { class: "split even" }, companies, importer)];
 
   /* functions, team, activity */

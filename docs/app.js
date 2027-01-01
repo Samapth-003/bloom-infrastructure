@@ -1,6 +1,7 @@
 import { BloomError, FRESHNESS, createDirectory, formatINR, formatINRCompact, formatNumber, formatPercent, formatQuarter, freshness, istDate, marketStatus, nextTradingDay, safeUrl, sessionFor, HOLIDAYS, SPECIAL_SESSIONS, CALENDAR_RANGE } from "./shared/bloom-core.js";
 import { change, clear, errorText, h, lineChart, mark, notice, setTheme, sparkline, storage, table, toast } from "./shared/bloom-ui.js";
 import { connect } from "./api.js";
+import { functionScreen as framedFunction } from "./frame.js";
 import { LANGS, getLang, setLang, t, when } from "./i18n.js";
 import { dailyCloses, groupBy, intraday, quarterly, quoteOf, upcoming } from "./market.js";
 
@@ -239,54 +240,22 @@ async function refreshWorkspace() {
 }
 async function functionsScreen() {
   await refreshWorkspace();
+  // The online sample has no gateway, so each function opens on its own page where that page is published.
+  const pages = state.api.static ? await state.api.get("/pages") : {};
   const card = (f) => {
-    const [kind, text] = STATES[f.state], inside = f.page && f.state === "online";
+    const own = pages[f.id];
+    if (own) return h("a", { class: "panel card", href: own, target: "_blank", rel: "noopener" }, h("div", { class: "row" }, h("h3", {}, t(f.title)), h("span", { class: "badge current" }, t("Ready"))), h("p", { class: "small muted" }, f.description), h("span", { class: "small" }, t("Opens in a new tab")));
+    const [kind, text] = state.api.static ? ["", "Not online yet"] : STATES[f.state], inside = f.page && f.state === "online";
     const body = [h("div", { class: "row" }, h("h3", {}, t(f.title)), h("span", { class: `badge ${kind}` }, t(text))), h("p", { class: "small muted" }, f.description), h("span", { class: "small" }, inside ? null : h("a", { href: `https://github.com/Samapth-003/${f.repository}`, target: "_blank", rel: "noopener noreferrer" }, t("View on GitHub"), h("span", { class: "sr" }, `: ${f.title}`)))];
     return inside ? h("a", { class: "panel card", href: `#/f/${f.id}` }, body) : h("article", { class: "panel card" }, body);
   };
-  const ready = state.ws.functions.filter((f) => f.state === "online"), rest = state.ws.functions.filter((f) => f.state !== "online");
+  const works = (f) => (state.api.static ? Boolean(pages[f.id]) : f.state === "online");
+  const ready = state.ws.functions.filter(works), rest = state.ws.functions.filter((f) => !works(f));
   return [h("div", {}, h("h1", {}, t("Functions")), h("p", { class: "muted" }, "Each one also works alone, from its own repository.")), ready.length ? [h("h2", {}, t("Available now")), h("div", { class: "cards" }, ready.map(card))] : null,
-    rest.length ? [h("h2", {}, t("Not connected")), h("div", { class: "cards" }, rest.map(card))] : null].flat();
+    rest.length ? [h("h2", {}, t(state.api.static ? "Not online yet" : "Not connected")), h("div", { class: "cards" }, rest.map(card))] : null].flat();
 }
 
-function functionScreen(id) {
-  const f = fn(id);
-  if (!f?.page) return [h("h1", {}, f ? t(f.title) : "Not found"), h("p", { class: "notice warn" }, f ? t("{title} is not connected, so this part is empty.", { title: t(f.title) }) : "There is no such function."), h("p", {}, h("a", { href: "#/functions" }, t("All functions")))];
-  const uses = f.kind === "analysis" ? f.inputs : [], about = h("div");
-  const frame = h("iframe", { class: "frame", title: f.title, src: f.page, sandbox: "allow-scripts allow-downloads allow-forms allow-modals", referrerpolicy: "no-referrer" });
-  let instrument = state.directory.resolve(storage.get("chosen"))?.key ?? state.watchlist[0] ?? state.directory.list[0]?.key ?? null, run = 0;
-  const gather = async () => {
-    const mine = ++run, input = {}, missing = [], stale = [];
-    const ids = f.kind === "data" ? [id] : [...new Set(uses.map((u) => u.from).filter((x) => x !== "00"))], got = new Map();
-    await Promise.all(ids.map(async (source) => {
-      try {
-        const all = await view(source, { limit: 5000 });
-        if (all.more && instrument && fn(source).subject !== "country") {
-          const own = await view(source, { instrument, limit: 5000 }), seen = new Set(all.records.map((r) => `${r.instrument} ${r.uid}`));
-          all.records.push(...own.records.filter((r) => !seen.has(`${r.instrument} ${r.uid}`)));
-        }
-        if (all.stale) stale.push(source);
-        got.set(source, all);
-      } catch { missing.push(source); }
-    }));
-    if (mine !== run || !frame.contentWindow) return;
-    if (f.kind === "data") { const d = got.get(id); if (d) Object.assign(input, { records: d.records, summary: d.summary }); }
-    else for (const u of uses) { if (u.from === "00") input[u.name] = state.directory.list; else if (got.has(u.from)) input[u.name] = got.get(u.from).records; }
-    const notes = [missing.length && `No data from ${missing.map((m) => fn(m)?.title ?? m).join(", ")}. Connect or restart it to fill this in.`, stale.length && `${stale.map((m) => fn(m)?.title ?? m).join(", ")} is not responding, so saved data is used.`].filter(Boolean);
-    clear(about, notes.map((n) => notice(n, "warn")));
-    // The frame has no origin of its own, so "*" is the only possible target. Only this frame receives it.
-    frame.contentWindow.postMessage({ type: "bloom:input", input, context: { instrument, theme: document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), lang: getLang(), mode: state.ws.mode, missing: uses.filter((u) => missing.includes(u.from)).map((u) => u.name) } }, "*");
-  };
-  const hear = (e) => {
-    if (e.source !== frame.contentWindow) return;
-    if (e.data?.type === "bloom:ready") gather();
-    if (e.data?.type === "bloom:height" && Number.isFinite(e.data.height)) frame.style.height = `${Math.min(30000, Math.max(420, Math.ceil(e.data.height) + 4))}px`;
-  };
-  addEventListener("message", hear); leave.push(() => removeEventListener("message", hear));
-  for (const s of f.kind === "data" ? [id] : new Set(uses.map((u) => u.from))) live(s, gather);
-  const picker = state.directory.list.length && f.subject !== "country" ? h("label", { style: { width: "min(100%, 280px)" } }, t("Company"), finder((i) => { instrument = i.key; storage.set("chosen", i.key); gather(); }, { value: instrument ? nameOf(instrument) : "", keep: true })) : null;
-  return [h("div", { class: "row", style: { "justify-content": "space-between", "align-items": "end" } }, h("div", {}, h("a", { href: "#/functions", class: "small" }, t("All functions")), h("h1", {}, t(f.title))), picker), about, frame];
-}
+const functionScreen = (id) => framedFunction(id, { state, fn, view, onLeave: (f) => leave.push(f), finder, nameOf, canWrite, refreshWorkspace });
 
 function calendarScreen() {
   const now = Date.now(), today = istDate(now), rows = [];

@@ -34,8 +34,8 @@ const root = mkdtempSync(join(tmpdir(), "bloom-page-"));
 mkdirSync(join(root, "src")); cpSync(join(DOCS, "shared"), join(root, "shared"), { recursive: true });
 writeFileSync(join(root, "index.html"), `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>t</title><link rel=stylesheet href=shared/bloom-ui.css><script type=module src=src/page.js></script>`);
 writeFileSync(join(root, "src/page.js"), `import { connectFrame, h, storage } from "../shared/bloom-ui.js"; const p = h("p", { id: "out" }, "waiting"); document.body.append(p, h("div", { style: { height: "700px" } }));
-let parentSeen = "blocked"; try { parentSeen = parent.document.title; } catch {} storage.set("x", 1);
-connectFrame(({ input, context }) => { p.textContent = [input.quotes?.length, input.companies.length, context.instrument, context.missing.join(), parentSeen].join("|"); });`);
+let parentSeen = "blocked"; try { parentSeen = parent.document.title; } catch {} const visits = storage.get("visits", 0) + 1; storage.set("visits", visits);
+connectFrame(({ input, context }) => { p.textContent = [input.quotes?.length, input.companies.length, context.instrument, context.missing.join(), parentSeen, visits].join("|"); });`);
 await gateway.connect({ key: KEY, url: await functionService("04", { title: "Technical analysis", kind: "analysis", page: "index.html", inputs: [{ name: "quotes", from: "01" }, { name: "companies", from: "00" }, { name: "statements", from: "03" }] }, { run: () => ({ summary: {}, records: [] }) }, { root }) });
 const site = createApp([["GET", "/*", staticFiles(DOCS, () => true)]]), hosted = `http://127.0.0.1:${await listen(site, 0)}/`;
 const browser = await chromium.launch();
@@ -106,8 +106,11 @@ try {
   assert.equal(await page.getByLabel("Write a message").inputValue(), "Draft kept"); await page.getByRole("button", { name: "Send" }).click(); await page.locator("main li", { hasText: "Draft kept" }).waitFor(); assert.equal(await page.getByLabel("Write a message").inputValue(), "");
   await page.goto(base + "#/functions"); await settle(page); await page.getByRole("link", { name: /Technical analysis/ }).first().click();
   const frame = page.frameLocator("iframe"); await frame.locator("#out", { hasText: "|" }).waitFor();
-  assert.match(await frame.locator("#out").innerText(), /^\d{3,}\|8\|SAMPLE:\w+\|statements\|blocked$/); await page.waitForFunction(() => document.querySelector("iframe").offsetHeight > 650); await layout(page, "frame");
-  console.log("ok  messages and drafts, function page runs isolated with its data");
+  assert.match(await frame.locator("#out").innerText(), /^\d{3,}\|8\|SAMPLE:\w+\|statements\|blocked\|1$/); await page.waitForFunction(() => document.querySelector("iframe").offsetHeight > 650); await layout(page, "frame");
+  await page.goto(base + "#/functions"); await settle(page); await page.goto(base + "#/f/04"); await frame.locator("#out", { hasText: "blocked|2" }).waitFor();
+  assert.ok(await page.evaluate(() => Object.keys(localStorage).includes("bloom.kept/sample/sam/04/visits")));
+  assert.deepEqual(await page.evaluate(async () => { const { shelf } = await import("./frame.js"); return [shelf("sample", "rita", "04").all(), shelf("live", "sam", "04").all(), shelf("sample", "sam", "04").put("../x", "1")]; }), [{}, {}, false]);
+  console.log("ok  messages and drafts, function page runs isolated with its data and keeps what it saves for one person");
 
   await page.setViewportSize({ width: 360, height: 740 }); await page.goto(base + "#/manage"); await settle(page); await layout(page, "manage phone");
   await page.goto(base + "#/settings"); await page.getByLabel("Language").selectOption("hi"); await page.getByRole("heading", { name: "सेटिंग" }).waitFor(); await page.getByLabel("रूप").selectOption("dark"); await page.reload(); await settle(page);
